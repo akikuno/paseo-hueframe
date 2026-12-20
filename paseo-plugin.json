@@ -2,5 +2,5 @@
   "id": "paseo-peacock",
   "name": "Paseo Peacock",
   "description": "Identify each workspace or project by a colored window border or stripe on desktop and web.",
-  "requirements": { "paseo": ">=0.22.1" }
+  "requirements": { "paseo": ">=0.21.6" }
 }

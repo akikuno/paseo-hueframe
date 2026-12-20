@@ -1,6 +1,6 @@
 # Paseo Peacock
 
-v0.1.0 preview · Windows desktop / Web · Paseo 0.22.1以上を対象
+v0.1.1 preview · Windows desktop / Web · Paseo 0.21.6以上を対象
 
 Paseoのワークスペースやプロジェクトを、ウィンドウ内側の枠線で区別します。本文やテーマの配色は維持します。Windows標準のタイトルバーは変更しません。
 
@@ -61,4 +61,4 @@ paseo plugin remove paseo-peacock
 
 Node.js 24で `node tests/client.mjs` を実行します。PaseoとDOMを模擬したテストです。ブラウザ用のテストはPython環境にPlaywrightとChromiumを導入し、`python tests/browser.py` で実行します。こちらもPaseoのAPIは模擬しています。
 
-実機確認では2つのウィンドウに別の色を設定し、切り替え、再起動、最大化、端のクリック、無効化を確認してください。初版の配布時点では模擬テストのみ実行済みです。
+実機確認では2つのウィンドウに別の色を設定し、切り替え、再起動、最大化、端のクリック、無効化を確認してください。Paseo 0.21.6の互換性判定と模擬テストを実施済みです。Windows実機では未検証です。
