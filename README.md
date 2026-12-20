@@ -4,7 +4,24 @@ v0.1.0 preview · Windows desktop / Web · Paseo 0.22.1以上を対象
 
 Paseoのワークスペースやプロジェクトを、ウィンドウ内側の枠線で区別します。本文やテーマの配色は維持します。Windows標準のタイトルバーは変更しません。
 
-## インストール
+## GitHubからインストール
+
+PaseoのSettings → Pluginsでプラグイン機能を有効にし、インストール元に次の文字列を貼り付けます。
+
+```text
+github:akikuno/paseo-peacock
+```
+
+CLIを使う場合は、Paseoのデーモンが動作するPCで次のコマンドを実行します。
+
+```powershell
+paseo plugin install github:akikuno/paseo-peacock
+paseo plugin ls paseo-peacock
+```
+
+更新するには `paseo plugin update paseo-peacock` を実行します。GitHubからのインストールとローカルからのインストールはどちらか一方を選んでください。
+
+## ローカルからインストール（任意）
 
 Paseoのデーモンが動作するPCにZIPを展開し、paseo-plugin.jsonのあるpaseo-peacockフォルダーでPowerShellを開きます。プラグイン機能を有効にしてから実行してください。
 
