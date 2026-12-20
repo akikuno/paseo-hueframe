@@ -1,4 +1,4 @@
-# Paseo Peacock
+# HueFrame for Paseo
 
 [English](./README.md) · **日本語** · [简体中文](./README.zh-CN.md) · [繁體中文（台灣）](./README.zh-TW.md) · [한국어](./README.ko.md) · [Tiếng Việt](./README.vi.md)
 
@@ -22,16 +22,16 @@ paseo plugin update paseo-peacock
 
 ## 設定画面から色を変える
 
-1. 「設定」→「プラグイン」→「Paseo Peacock」を開きます。`Workspace colors`でワークスペース名、プロジェクト名、ブランチ名を検索できます。`Current`は現在または直前に開いたワークスペースです。
+1. 「設定」→「プラグイン」→「HueFrame」を開きます。`Workspace colors`でワークスペース名、プロジェクト名、ブランチ名を検索できます。`Current`は現在または直前に開いたワークスペースです。
 2. 対象の行か`Change color`を押します。最初に`Apply to`で、プロジェクト全体に適用する場合は`Project`、このワークスペースだけに適用する場合は`Workspace`を選びます。
 3. 色見本やカラーピッカーで色を選ぶと、枠線をプレビューできます。`#3B82F6`のようなカラーコードの入力や、`Random`によるランダム指定もできます。
 4. `Save`で保存します。`Cancel`またはEscキーで未保存の変更を破棄します。
 
 ### ショートカット
 
-ワークスペースを開いた状態でCtrl＋Kを押し、`Peacock`を検索して次のコマンドを選びます。
+ワークスペースを開いた状態でCtrl＋Kを押し、`HueFrame`を検索して次のコマンドを選びます。
 
-`Peacock: Change Workspace or Project Color`
+`HueFrame: Change Workspace or Project Color`
 
 ### 枠線の調整
 

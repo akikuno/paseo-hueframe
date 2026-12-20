@@ -84,7 +84,7 @@ export function activate(client, makeSettings) {
     sync();
     const r=route();
     if (!fromSettings && (!r || workspace.id!==r.id || workspace.hostId!==r.host)) {
-      window.alert("Paseo Peacock: Cannot identify this workspace. Open a workspace and try again.");
+      window.alert("HueFrame: Cannot identify this workspace. Open a workspace and try again.");
       return;
     }
     close();
@@ -119,7 +119,7 @@ export function activate(client, makeSettings) {
         output{min-width:45px;text-align:right}small{display:block;opacity:.8}
         label span{margin-right:auto}input[type=range]{width:38%}
       </style>
-      <h2>Paseo Peacock</h2><p id="name"></p>
+      <h2>HueFrame</h2><p id="name"></p>
       <label>Apply to<select id="scope"><option value="w">Workspace</option><option value="p">Project</option></select></label>
       <label><span>Color</span><input type="color" id="color"><input id="hex" aria-label="Hex color" type="text" maxlength="7"><button id="random">Random</button></label>
       <section></section>
@@ -184,7 +184,7 @@ export function activate(client, makeSettings) {
   }
 
   const unregister=client.addCommandCenterItem({
-    id:"peacock-color",title:"Peacock: Change Workspace or Project Color",icon:"Palette",
+    id:"peacock-color",title:"HueFrame: Change Workspace or Project Color",icon:"Palette",
     context:"workspace",onSelect:({workspace})=>open(workspace)
   });
   const unregisterSettings=makeSettings && client.addSettingsScreen({

@@ -1,4 +1,4 @@
-name: Publish Paseo Peacock
+name: Publish HueFrame
 on:
   release:
     types: [published]

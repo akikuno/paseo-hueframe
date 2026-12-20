@@ -1,4 +1,4 @@
-# Paseo Peacock
+# HueFrame for Paseo
 
 **English** · [日本語](./README.ja.md) · [简体中文](./README.zh-CN.md) · [繁體中文（台灣）](./README.zh-TW.md) · [한국어](./README.ko.md) · [Tiếng Việt](./README.vi.md)
 
@@ -22,16 +22,16 @@ paseo plugin update paseo-peacock
 
 ## Change a color in Settings
 
-1. Open **Settings → Plugins → Paseo Peacock**. Under **Workspace colors**, search by workspace, project or branch. `Current` marks the current or most recently opened workspace.
+1. Open **Settings → Plugins → HueFrame**. Under **Workspace colors**, search by workspace, project or branch. `Current` marks the current or most recently opened workspace.
 2. Click the row or **Change color**. In **Apply to**, choose `Project` for a shared color or `Workspace` for just this workspace. Choose the scope before editing.
 3. Pick a swatch, open the color picker, enter a hex value such as `#3B82F6`, or click **Random**. Preview the border as you edit.
 4. Click **Save** to apply. **Cancel** or **Esc** discards unsaved changes.
 
 ### Shortcut
 
-With a workspace open, press **Ctrl+K**, search for `Peacock` and select
+With a workspace open, press **Ctrl+K**, search for `HueFrame` and select
 
-`Peacock: Change Workspace or Project Color`
+`HueFrame: Change Workspace or Project Color`
 
 ### Appearance
 

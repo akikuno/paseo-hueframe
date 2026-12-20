@@ -1,6 +1,6 @@
 {
   "id": "paseo-peacock",
-  "name": "Paseo Peacock",
+  "name": "HueFrame",
   "description": "v0.1.4 — Identify each workspace or project by a colored window border or stripe on desktop and web.",
   "requirements": { "paseo": ">=0.21.6" }
 }

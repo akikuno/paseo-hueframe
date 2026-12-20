@@ -1,4 +1,4 @@
-# Paseo Peacock
+# HueFrame for Paseo
 
 [English](./README.md) · [日本語](./README.ja.md) · [简体中文](./README.zh-CN.md) · [繁體中文（台灣）](./README.zh-TW.md) · [한국어](./README.ko.md) · **Tiếng Việt**
 
@@ -22,16 +22,16 @@ paseo plugin update paseo-peacock
 
 ## Đổi màu trong phần cài đặt
 
-1. Mở **Settings → Plugins → Paseo Peacock**. Trong `Workspace colors`, tìm theo tên không gian làm việc, dự án hoặc nhánh. `Current` đánh dấu không gian làm việc đang mở hoặc vừa mở gần nhất.
+1. Mở **Settings → Plugins → HueFrame**. Trong `Workspace colors`, tìm theo tên không gian làm việc, dự án hoặc nhánh. `Current` đánh dấu không gian làm việc đang mở hoặc vừa mở gần nhất.
 2. Nhấn vào dòng tương ứng hoặc `Change color`. Trước tiên, chọn phạm vi trong `Apply to`. Chọn `Project` để đặt màu chung cho dự án hoặc `Workspace` để chỉ đổi màu cho không gian làm việc đã chọn.
 3. Chọn một ô màu, dùng bộ chọn màu, nhập mã màu như `#3B82F6` hoặc nhấn `Random` để chọn màu ngẫu nhiên. Bạn có thể xem trước đường viền khi điều chỉnh.
 4. Nhấn `Save` để lưu. Nhấn `Cancel` hoặc phím Esc để bỏ các thay đổi chưa lưu.
 
 ### Phím tắt
 
-Khi đang mở một không gian làm việc, nhấn Ctrl+K, tìm `Peacock` rồi chọn lệnh sau.
+Khi đang mở một không gian làm việc, nhấn Ctrl+K, tìm `HueFrame` rồi chọn lệnh sau.
 
-`Peacock: Change Workspace or Project Color`
+`HueFrame: Change Workspace or Project Color`
 
 ### Tùy chỉnh đường viền
 

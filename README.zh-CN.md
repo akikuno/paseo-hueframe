@@ -1,4 +1,4 @@
-# Paseo Peacock
+# HueFrame for Paseo
 
 [English](./README.md) · [日本語](./README.ja.md) · **简体中文** · [繁體中文（台灣）](./README.zh-TW.md) · [한국어](./README.ko.md) · [Tiếng Việt](./README.vi.md)
 
@@ -22,16 +22,16 @@ paseo plugin update paseo-peacock
 
 ## 在设置中更改颜色
 
-1. 打开「设置 → 插件 → Paseo Peacock」。在 `Workspace colors` 中按工作区、项目或分支名称搜索。`Current` 表示当前或最近打开的工作区。
+1. 打开「设置 → 插件 → HueFrame」。在 `Workspace colors` 中按工作区、项目或分支名称搜索。`Current` 表示当前或最近打开的工作区。
 2. 点击对应的行或 `Change color`。先在 `Apply to` 中选择范围。选 `Project` 可设置项目共用颜色，选 `Workspace` 则只修改当前选中的工作区。
 3. 点击色块、使用取色器、输入十六进制色值（如 `#3B82F6`），或点击 `Random` 随机选色。调整时可实时预览边框。
 4. 点击 `Save` 保存。点击 `Cancel` 或按 Esc 放弃未保存的更改。
 
 ### 快捷键
 
-打开工作区后按 Ctrl+K，搜索 `Peacock` 并选择以下命令。
+打开工作区后按 Ctrl+K，搜索 `HueFrame` 并选择以下命令。
 
-`Peacock: Change Workspace or Project Color`
+`HueFrame: Change Workspace or Project Color`
 
 ### 调整边框
 

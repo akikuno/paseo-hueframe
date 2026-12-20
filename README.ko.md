@@ -1,4 +1,4 @@
-# Paseo Peacock
+# HueFrame for Paseo
 
 [English](./README.md) · [日本語](./README.ja.md) · [简体中文](./README.zh-CN.md) · [繁體中文（台灣）](./README.zh-TW.md) · **한국어** · [Tiếng Việt](./README.vi.md)
 
@@ -22,16 +22,16 @@ paseo plugin update paseo-peacock
 
 ## 설정에서 색상 변경하기
 
-1. 설정 → 플러그인 → Paseo Peacock을 엽니다. `Workspace colors`에서 작업 공간, 프로젝트 또는 브랜치 이름으로 검색하세요. `Current`는 현재 또는 가장 최근에 연 작업 공간입니다.
+1. 설정 → 플러그인 → HueFrame을 엽니다. `Workspace colors`에서 작업 공간, 프로젝트 또는 브랜치 이름으로 검색하세요. `Current`는 현재 또는 가장 최근에 연 작업 공간입니다.
 2. 해당 행이나 `Change color`를 누릅니다. 먼저 `Apply to`에서 적용 범위를 선택하세요. 프로젝트 공통 색상은 `Project`, 선택한 작업 공간만의 색상은 `Workspace`를 선택합니다.
 3. 색상 견본이나 색상 선택기를 사용하거나 `#3B82F6` 같은 16진수 색상 코드를 입력하세요. `Random`을 누르면 임의의 색상이 선택됩니다. 변경 사항은 테두리에 바로 표시됩니다.
 4. `Save`로 저장합니다. `Cancel` 또는 Esc를 누르면 저장하지 않은 변경 사항이 취소됩니다.
 
 ### 단축키
 
-작업 공간에서 Ctrl+K를 누르고 `Peacock`을 검색한 다음 아래 명령을 선택하세요.
+작업 공간에서 Ctrl+K를 누르고 `HueFrame`을 검색한 다음 아래 명령을 선택하세요.
 
-`Peacock: Change Workspace or Project Color`
+`HueFrame: Change Workspace or Project Color`
 
 ### 테두리 설정
 

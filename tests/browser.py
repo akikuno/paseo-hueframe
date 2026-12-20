@@ -41,8 +41,10 @@ with sync_playwright() as p:
     for page,wid in [(a,'one'),(b,'two')]:
         page.goto('https://fixture.test/h/local/workspace/'+wid)
         page.wait_for_function('!!window.command')
+        assert page.evaluate('window.command.title') == 'HueFrame: Change Workspace or Project Color'
         none(page)
     open_dialog(a,'one')
+    assert a.locator(settings + ' h2').inner_text() == 'HueFrame'
     a.locator('#hex').fill('#ff0000')
     a.locator('#save').click()
     red='rgb(255, 0, 0)'
