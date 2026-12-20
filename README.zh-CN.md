@@ -2,7 +2,7 @@
 
 [English](./README.md) · [日本語](./README.ja.md) · **简体中文** · [繁體中文（台灣）](./README.zh-TW.md) · [한국어](./README.ko.md) · [Tiếng Việt](./README.vi.md)
 
-v0.1.3 preview · Windows desktop / Web · 需要 Paseo 0.21.6 或更高版本
+v0.1.4 preview · Windows desktop / Web · 需要 Paseo 0.21.6 或更高版本
 
 为工作区或项目设置不同颜色的边框或横线，方便区分同时打开的窗口。主题和 Windows 标题栏保持不变。不支持 Android 和 iOS。
 

@@ -2,7 +2,7 @@
 
 **English** · [日本語](./README.ja.md) · [简体中文](./README.zh-CN.md) · [繁體中文（台灣）](./README.zh-TW.md) · [한국어](./README.ko.md) · [Tiếng Việt](./README.vi.md)
 
-v0.1.3 preview · Windows desktop / Web · Requires Paseo 0.21.6 or later
+v0.1.4 preview · Windows desktop / Web · Requires Paseo 0.21.6 or later
 
 Give each workspace or project a colored border or stripe so you can tell open windows apart. The theme and Windows title bar stay unchanged. Android and iOS are not supported.
 
