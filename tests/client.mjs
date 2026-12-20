@@ -34,17 +34,41 @@ function createWindow(id){
   const location={hash:'',pathname:'/h/local/workspace/'+id};
   const ctx=vm.createContext({window,document,location,localStorage:storage,Option:class{},atob,TextDecoder});
   const factory=vm.runInContext(src,ctx);
-  const activate=bundle ? factory(name=>{throw Error('Unexpected dependency '+name)}).default : ctx.activate;
+  let settings,query='',renders=0,unsubscribe;
+  const workspaces=['one','two','other','remote'].map(name=>({
+    id:name,hostId:name==='remote'?'otherHost':'local',name,branch:name+'-branch',
+    projectId:name==='other'?'Q':'P',projectDisplayName:name==='other'?'Beta':'Alpha'
+  }));
+  function jsx(type,props){return typeof type==='function'?type(props):{type,props}}
+  const modules={
+    'react/jsx-runtime':{jsx,jsxs:jsx},
+    react:{useState:x=>typeof x==='string'?[query,v=>query=v]:[0,()=>renders++],
+           useEffect:fn=>{if(!unsubscribe) unsubscribe=fn()}},
+    'react-native':{View:'View',Text:'Text',Pressable:'Pressable',TextInput:'TextInput'},
+    '@getpaseo/plugin/client':{
+      useWorkspaces:({hosts,where,orderBy})=>workspaces.filter(w=>hosts.includes(w.hostId)&&where(w)).sort(orderBy),
+      useWorkspace:(item,selector)=>selector(item)
+    }
+  };
+  const activate=bundle ? factory(name=>{if(!modules[name]) throw Error(name);return modules[name]}).default : ctx.activate;
   const dispose=activate({
+    addSettingsScreen(item){settings=item;return ()=>{unsubscribe?.();settings=null}},
     addCommandCenterItem(item){command=item;return ()=>command=null},
     paseo:{workspaces:{ref:({id})=>({refresh:()=>id==='slow'?new Promise(r=>resolveSlow=r):Promise.resolve({projectId:id==='other'?'Q':'P'})})}}
   });
   return {frame:elements[0],fields,events,dispose,
+    rows(search=''){
+      assert.equal(settings.id,'colors');
+      const render=()=>settings.Component({host:{id:'local'},theme:{colors:{}}}).props.children;
+      render().find(el=>el?.type==='TextInput').props.onChangeText(search);
+      return render().flat().filter(el=>el?.type==='Pressable').map(el=>el.props);
+    },
+    renders:()=>renders,
     blur(){focused=false;events.blur()},
     go(path){location.pathname=path;tick()},
     open(name){command.onSelect({workspace:{id:name,hostId:'local',projectId:'P',name}})},
     finish(){resolveSlow({projectId:'P'})},
-    clean(){assert(!tick&&!command&&!elements[0].isConnected);assert.deepEqual(events,{})}
+    clean(){assert(!settings&&!tick&&!command&&!elements[0].isConnected);assert.deepEqual(events,{})}
   };
 }
 const a=createWindow('one'),b=createWindow('two');
@@ -83,3 +107,32 @@ x.cancel.onclick();assert.equal(a.frame.style.borderWidth,'6px 0');
 b.open('two');y.reset.onclick();a.events.storage({key:null});assert(!a.frame.isConnected);
 a.dispose();b.dispose();a.clean();b.clean();
 console.log('PASS styles, validation, cancel, cross-window removal and cleanup');
+if (bundle) {
+  const win=createWindow('two'),f=win.fields;
+  win.go('/settings/plugins/paseo-peacock');
+  assert.equal(win.rows().length,3);
+  assert.match(win.rows()[0].accessibilityLabel,/two/);
+  assert.equal(win.rows('alpha').length,2);
+  assert.equal(win.rows('remote').length,0);
+  win.rows('one-branch')[0].onPress();
+  assert.equal(f.name.textContent,'one');
+  f.hex.value='#102030'; f.hex.oninput(); f.save.onclick();
+  assert(win.renders()>0);
+  assert(!win.frame.isConnected);
+  assert(JSON.stringify(win.rows('one')).includes('#102030'));
+  win.go('/h/local/workspace/two');
+  assert(!win.frame.isConnected);
+  win.rows('one')[0].onPress();
+  f.scope.value='p';f.scope.onchange();
+  f.hex.value='#abcd12';f.hex.oninput();f.save.onclick();
+  await Promise.resolve();
+  assert.equal(win.frame.style.borderColor,'#abcd12');
+  win.go('/h/local/workspace/one');
+  assert.equal(win.frame.style.borderColor,'#102030');
+  win.rows('one')[0].onPress();f.scope.value='w';f.scope.onchange();f.reset.onclick();
+  assert.equal(win.frame.style.borderColor,'#abcd12');
+  win.rows('beta')[0].onPress();f.cancel.onclick();
+  assert.equal(win.frame.style.borderColor,'#abcd12');
+  win.dispose();win.clean();
+  console.log('PASS plugin settings, filtering, independent targets, project fallback, reset, cancel, disposal');
+}

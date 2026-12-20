@@ -31,7 +31,9 @@ function read(k) {
   return null;
 }
 
-export function activate(client) {
+export function activate(client, makeSettings) {
+  const listeners=new Set();
+  let lastWorkspace=route();
   const frame = document.createElement("div");
   frame.dataset.paseoPeacock = "frame";
   frame.setAttribute("aria-hidden","true");
@@ -39,8 +41,8 @@ export function activate(client) {
   let selected="", project=null, generation=0, editor=null, preview=null, active=true;
   function paint() {
     const r = route();
-    const prefs = r && selected===key(r.host,"w",r.id) &&
-      (preview || read(selected) || (project && read(key(r.host,"p",project))));
+    const prefs = preview || (r && selected===key(r.host,"w",r.id) &&
+      (read(selected) || (project && read(key(r.host,"p",project)))));
     if (!prefs) {frame.remove(); return;}
     const w=prefs.width+"px";
     frame.style.borderWidth = ({border:w,top:w+" 0 0",bottom:"0 0 "+w,both:w+" 0"})[prefs.mode];
@@ -58,6 +60,7 @@ export function activate(client) {
   }
   function sync(force=false) {
     const r=route();
+    if (r) lastWorkspace=r;
     const next=r ? key(r.host,"w",r.id) : "";
     if (!force && next===selected) return;
     const token=++generation;
@@ -77,17 +80,21 @@ export function activate(client) {
       }).catch(()=>{ /* A disconnected host has no reliable project identity. */ });
     } catch { /* Workspace colors also work without project lookup. */ }
   }
-  function open(workspace) {
+  function open(workspace, fromSettings=false) {
     sync();
     const r=route();
-    if (!r || workspace.id!==r.id || workspace.hostId!==r.host) {
+    if (!fromSettings && (!r || workspace.id!==r.id || workspace.hostId!==r.host)) {
       window.alert("Paseo Peacock: Cannot identify this workspace. Open a workspace and try again.");
       return;
     }
     close();
-    generation++;
-    project=workspace.projectId;
-    const pk=project && key(r.host,"p",project);
+    // Settings can be open without a workspace route or edit another workspace.
+    const wk=key(workspace.hostId,"w",workspace.id);
+    const pk=workspace.projectId && key(workspace.hostId,"p",workspace.projectId);
+    if (wk===selected) {
+      generation++;
+      project=workspace.projectId;
+    }
     editor=document.createElement("div");
     editor.dataset.paseoPeacock="settings";
     const root=editor.attachShadow({mode:"open"});
@@ -126,8 +133,8 @@ export function activate(client) {
     for (const [id,label] of Object.entries(modes)) $("mode").add(new Option(label,id));
     const scope=$("scope");
     scope.options[1].disabled=!pk;
-    if (pk && !read(selected) && read(pk)) scope.value="p";
-    const target=()=>scope.value==="w"?selected:pk;
+    if (pk && !read(wk) && read(pk)) scope.value="p";
+    const target=()=>scope.value==="w"?wk:pk;
     function update() {
       preview={color:$("color").value,mode:$("mode").value};
       for(const id of ["width","opacity","inactive"]) {
@@ -139,9 +146,9 @@ export function activate(client) {
     }
     function change(c) { $("color").value=c; $("hex").value=c; update(); }
     function load() {
-      const own=read(selected), shared=pk && read(pk);
+      const own=read(wk), shared=pk && read(pk);
       const x=read(target()) || (scope.value==="w" && shared) || defaults;
-      $("name").textContent=scope.value==="w"?workspace.name:workspace.projectDisplayName||project;
+      $("name").textContent=scope.value==="w"?workspace.name:workspace.projectDisplayName||workspace.projectId;
       root.querySelector("small").textContent=scope.value==="p" && own ?
         "This workspace has its own color. Reset the workspace to inherit the project color." :
         "Workspace settings override project settings.";
@@ -160,12 +167,14 @@ export function activate(client) {
     $("random").onclick=()=>change("#"+Math.floor(Math.random()*16777216).toString(16).padStart(6,"0"));
     for(const id of ["mode","width","opacity","inactive"]) $(id).oninput=update;
     function commit(reset) {
-      if (selected!==key(route()?.host,"w",route()?.id)) {sync();return;}
+      if (!fromSettings && wk!==key(route()?.host,"w",route()?.id)) {sync();return;}
       try {
         if(reset) localStorage.removeItem(target());
         else localStorage.setItem(target(),JSON.stringify(preview));
       } catch {root.querySelector("small").textContent="Cannot save. Check local storage permissions.";return;}
       close();
+      if (wk!==selected) sync(true);
+      for(const fn of listeners) fn();
     }
     $("save").onclick=()=>commit(false);
     $("reset").onclick=()=>commit(true);
@@ -178,7 +187,26 @@ export function activate(client) {
     id:"peacock-color",title:"Peacock: Change Workspace or Project Color",icon:"Palette",
     context:"workspace",onSelect:({workspace})=>open(workspace)
   });
-  function storage(e) { if (!e.key || e.key.startsWith(prefix)) { if(!editor) sync(true); } }
+  const unregisterSettings=makeSettings && client.addSettingsScreen({
+    id:"colors", title:"Workspace colors", icon:"Palette",
+    Component:makeSettings({
+      edit:workspace=>open(workspace,true),
+      current:()=>route() || lastWorkspace,
+      color:ws=>{
+        const own=read(key(ws.hostId,"w",ws.id));
+        if (own) return {scope:"Workspace",color:own.color};
+        const shared=ws.projectId && read(key(ws.hostId,"p",ws.projectId));
+        return shared ? {scope:"Project",color:shared.color} : null;
+      },
+      subscribe:fn=>{listeners.add(fn); return ()=>{listeners.delete(fn);};}
+    })
+  });
+  function storage(e) {
+    if (!e.key || e.key.startsWith(prefix)) {
+      if(!editor) sync(true);
+      for(const fn of listeners) fn();
+    }
+  }
   const navigate=()=>sync();
   const events={focus:paint,blur:paint,popstate:navigate,hashchange:navigate,storage};
   for (const [event,fn] of Object.entries(events)) window.addEventListener(event,fn);
@@ -189,6 +217,6 @@ export function activate(client) {
     active=false;
     window.clearInterval(timer);
     for (const [event,fn] of Object.entries(events)) window.removeEventListener(event,fn);
-    close(); frame.remove(); unregister();
+    listeners.clear(); unregisterSettings?.(); close(); frame.remove(); unregister();
   };
 }

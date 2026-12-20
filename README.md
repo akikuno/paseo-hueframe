@@ -1,6 +1,6 @@
 # Paseo Peacock
 
-v0.1.2 preview · Windows desktop / Web · Paseo 0.21.6以上を対象
+v0.1.3 preview · Windows desktop / Web · Paseo 0.21.6以上を対象
 
 Paseoのワークスペースやプロジェクトを、ウィンドウ内側の枠線で区別します。本文やテーマの配色は維持します。Windows標準のタイトルバーは変更しません。
 
@@ -38,11 +38,13 @@ paseo plugin ls paseo-peacock
 
 ## 操作
 
-1. ワークスペースを開いてCommand CenterでPeacockを検索し、Peacock: Change Workspace or Project Colorを選びます。
+1. 「設定」→「プラグイン」→「Paseo Peacock」を開き、Workspace colorsの一覧で対象の行またはChange colorを押します。プロジェクト名、ワークスペース名、ブランチ名で検索できます。現在または直前に開いたワークスペースを先頭に表示します。
 2. Apply toでWorkspaceまたはProjectを選びます。プロジェクトに属さない場合はWorkspaceのみ選択できます。
 3. 色見本、カラーピッカー、#RRGGBB、Randomのいずれかで色を選びます。
 4. Styleで四辺、上、下、上下を選びます。Widthは1〜12px、ActiveとInactiveはフォーカス時と非フォーカス時の不透明度です。
 5. Saveで保存、CancelまたはEscで破棄、Resetで選択中の単位の設定をすぐに削除します。
+
+一覧の色見本とカラーコードが現在の設定です。Defaultは未設定、Projectはプロジェクトから継承、Workspaceは個別指定を示します。作業中はCtrl＋KでPeacockを検索し、Peacock: Change Workspace or Project Colorからも同じ画面を開けます。
 
 ワークスペース指定がプロジェクト指定に優先します。プロジェクト色に戻すにはWorkspaceを選んでResetします。設定がないときは無色です。同じワークスペースを複数のウィンドウで開くと同じ色になります。
 
