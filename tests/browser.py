@@ -2,7 +2,7 @@
 from pathlib import Path
 from playwright.sync_api import sync_playwright
 
-source = (Path(__file__).resolve().parents[1] / 'peacock.js').read_text()
+source = (Path(__file__).resolve().parents[1] / 'client' / 'peacock.js').read_text()
 html = """<!doctype html><body><button onclick="window.clicked=true">Test</button>
 <script type="module">
 import { activate } from '/peacock.js';

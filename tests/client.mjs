@@ -2,7 +2,11 @@ import {readFileSync} from 'node:fs';
 import vm from 'node:vm';
 import assert from 'node:assert/strict';
 
-const src=readFileSync(new URL('../peacock.js',import.meta.url),'utf8').replace('export function activate','function activate');
+// Optional argument: clientBundle produced by Paseo's compileDirectoryPlugin.
+const bundle=process.argv[2];
+const entry=readFileSync(new URL('../index.client.tsx',import.meta.url),'utf8');
+assert(entry.includes('from "./client/peacock.js"'), 'Expected a module inside client/');
+const src=bundle ? readFileSync(bundle,'utf8') : readFileSync(new URL('../client/peacock.js',import.meta.url),'utf8').replace('export function activate','function activate');
 const data=Object.create(null);
 const storage=Object.assign(Object.create({
   getItem:k=>data[k]??null,
@@ -29,8 +33,9 @@ function createWindow(id){
   const window={addEventListener(k,fn){events[k]=fn},removeEventListener(k){delete events[k]},setInterval(fn){tick=fn},clearInterval(){tick=null}};
   const location={hash:'',pathname:'/h/local/workspace/'+id};
   const ctx=vm.createContext({window,document,location,localStorage:storage,Option:class{},atob,TextDecoder});
-  vm.runInContext(src,ctx);
-  const dispose=ctx.activate({
+  const factory=vm.runInContext(src,ctx);
+  const activate=bundle ? factory(name=>{throw Error('Unexpected dependency '+name)}).default : ctx.activate;
+  const dispose=activate({
     addCommandCenterItem(item){command=item;return ()=>command=null},
     paseo:{workspaces:{ref:({id})=>({refresh:()=>id==='slow'?new Promise(r=>resolveSlow=r):Promise.resolve({projectId:id==='other'?'Q':'P'})})}}
   });
