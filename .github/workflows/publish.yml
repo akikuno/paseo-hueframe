@@ -1,0 +1,67 @@
+name: Publish Paseo Peacock
+on:
+  release:
+    types: [published]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  package:
+    if: github.event_name == 'workflow_dispatch' || !github.event.release.prerelease
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 24
+      - run: node tests/client.mjs
+      - name: Prepare the npm package
+        env:
+          RELEASE_TAG: ${{ github.event.release.tag_name }}
+        run: |
+          set -eu
+          mkdir -p dist/client
+          cp index.client.tsx paseo-plugin.json README*.md dist/
+          cp client/peacock.js dist/client/
+          node <<'NODE'
+          const fs = require('node:fs');
+          const manifest = require('./dist/paseo-plugin.json');
+          const match = /^v(\d+\.\d+\.\d+) — (.+)$/.exec(manifest.description);
+          if (!match || manifest.id !== 'paseo-peacock') throw Error('Invalid plugin metadata');
+          const [, version, description] = match;
+          if (process.env.GITHUB_EVENT_NAME === 'release' &&
+              process.env.RELEASE_TAG !== 'v' + version) throw Error('Release tag must match plugin description');
+          fs.writeFileSync('dist/package.json', JSON.stringify({
+            name: manifest.id, version, description,
+            repository: { type: 'git', url: 'git+https://github.com/akikuno/paseo-peacock.git' },
+            license: 'UNLICENSED'
+          }, null, 2) + '\n');
+          NODE
+          (cd dist && npm pack --ignore-scripts --pack-destination ..)
+          tar -tzf paseo-peacock-*.tgz
+      - uses: actions/upload-artifact@v4
+        with:
+          name: npm-package
+          path: paseo-peacock-*.tgz
+          if-no-files-found: error
+
+  publish:
+    needs: package
+    if: github.event_name == 'release' && github.repository == 'akikuno/paseo-peacock'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 24
+          registry-url: https://registry.npmjs.org
+      - uses: actions/download-artifact@v5
+        with:
+          name: npm-package
+      - run: npm publish paseo-peacock-*.tgz --access public --provenance --ignore-scripts
