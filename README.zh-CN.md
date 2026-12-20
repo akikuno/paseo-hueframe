@@ -1,0 +1,91 @@
+# Paseo Peacock
+
+[English](./README.md) · [日本語](./README.ja.md) · **简体中文** · [繁體中文（台灣）](./README.zh-TW.md) · [한국어](./README.ko.md) · [Tiếng Việt](./README.vi.md)
+
+v0.1.3 preview · Windows desktop / Web · 需要 Paseo 0.21.6 或更高版本
+
+为工作区或项目设置不同颜色的边框或横线，方便区分同时打开的窗口。主题和 Windows 标题栏保持不变。不支持 Android 和 iOS。
+
+## 安装与更新
+
+在「设置 → 插件」中启用插件，选择从源安装，粘贴以下标识符。
+
+```text
+github:akikuno/paseo-peacock
+```
+
+从 v0.1.3 开始，可以在设置中更改颜色。如果之前通过 GitHub 安装，请在运行 Paseo 守护进程的电脑上执行以下命令更新。
+
+```powershell
+paseo plugin update paseo-peacock
+```
+
+## 在设置中更改颜色
+
+1. 打开「设置 → 插件 → Paseo Peacock」。在 `Workspace colors` 中按工作区、项目或分支名称搜索。`Current` 表示当前或最近打开的工作区。
+2. 点击对应的行或 `Change color`。先在 `Apply to` 中选择范围。选 `Project` 可设置项目共用颜色，选 `Workspace` 则只修改当前选中的工作区。
+3. 点击色块、使用取色器、输入十六进制色值（如 `#3B82F6`），或点击 `Random` 随机选色。调整时可实时预览边框。
+4. 点击 `Save` 保存。点击 `Cancel` 或按 Esc 放弃未保存的更改。
+
+### 快捷键
+
+打开工作区后按 Ctrl+K，搜索 `Peacock` 并选择以下命令。
+
+`Peacock: Change Workspace or Project Color`
+
+### 调整边框
+
+| 选项 | 说明 |
+|---|---|
+| `Style` | `Border`（四边，默认）、`Top bar`（顶部）、`Bottom bar`（底部）、`Top + bottom`（上下两边） |
+| `Width` | 线宽 1–12 px（默认 3 px） |
+| `Active` | 窗口获得焦点时的不透明度，1–100%（默认 100%） |
+| `Inactive` | 窗口失去焦点时的不透明度，0–100%（默认 50%） |
+
+### 颜色优先级与重置
+
+列表显示色块和颜色来源。`Default` 表示无边框，`Project` 表示继承项目颜色，`Workspace` 表示单独设置的颜色，优先于项目颜色。
+
+例如，项目设为蓝色，只有一个工作区设为橙色。要恢复蓝色，选择 `Workspace` 后点击 `Reset`。要清除项目共用的蓝色，选择 `Project` 后点击 `Reset`。单独设置的工作区颜色会保留。**重置立即生效。**
+
+## 存储与限制
+
+颜色按主机 ID 和工作区或项目 ID 保存在 localStorage 中。同一浏览器配置下的同源窗口共享设置，不会跨电脑或浏览器同步。读取项目颜色需要连接主机。Paseo 的网址结构或 DOM 变更可能影响显示。
+
+## 命令行与本地安装
+
+只需选择一种安装方式。本地安装时，解压 ZIP，在包含 `paseo-plugin.json` 的文件夹中打开 PowerShell。安装后请保留该文件夹。无需执行 npm install 或构建。
+
+### 通过 GitHub 安装
+
+```powershell
+paseo plugin install github:akikuno/paseo-peacock
+```
+
+### 从本地文件夹安装
+
+```powershell
+paseo plugin install .
+```
+
+### 查看状态、重新加载本地更改、禁用或移除
+
+- `paseo plugin ls paseo-peacock`
+- `paseo plugin reload paseo-peacock`
+- `paseo plugin disable paseo-peacock`
+- `paseo plugin remove paseo-peacock`
+
+## 测试
+
+使用 Node.js 24 运行模拟测试。可选的 Python 浏览器测试需要 Playwright 和 Chromium，也使用模拟的 Paseo API。
+
+```text
+node tests/client.mjs
+python tests/browser.py
+```
+
+已使用 Paseo 0.21.6 编译器构建，并在模拟环境中测试。尚未在 Windows 真机上验证。
+
+---
+
+本插件受 John Papa 的 [Peacock for Visual Studio Code](https://github.com/johnpapa/vscode-peacock) 启发，独立开发，与两个项目均无隶属关系，也未获其官方背书。

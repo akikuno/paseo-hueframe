@@ -1,0 +1,91 @@
+# Paseo Peacock
+
+[English](./README.md) · [日本語](./README.ja.md) · [简体中文](./README.zh-CN.md) · [繁體中文（台灣）](./README.zh-TW.md) · **한국어** · [Tiếng Việt](./README.vi.md)
+
+v0.1.3 preview · Windows desktop / Web · Paseo 0.21.6 이상 필요
+
+작업 공간이나 프로젝트마다 테두리 또는 가로선 색상을 지정해 여러 창을 구분할 수 있습니다. 테마와 Windows 제목 표시줄은 그대로 유지됩니다. Android와 iOS는 지원하지 않습니다.
+
+## 설치 및 업데이트
+
+설정 → 플러그인에서 플러그인을 활성화한 다음 소스에서 설치하는 옵션을 선택하고 아래 식별자를 붙여 넣으세요.
+
+```text
+github:akikuno/paseo-peacock
+```
+
+v0.1.3부터 설정에서 색상을 변경할 수 있습니다. GitHub에서 설치한 버전을 업데이트하려면 Paseo 데몬이 실행 중인 컴퓨터에서 다음 명령을 실행하세요.
+
+```powershell
+paseo plugin update paseo-peacock
+```
+
+## 설정에서 색상 변경하기
+
+1. 설정 → 플러그인 → Paseo Peacock을 엽니다. `Workspace colors`에서 작업 공간, 프로젝트 또는 브랜치 이름으로 검색하세요. `Current`는 현재 또는 가장 최근에 연 작업 공간입니다.
+2. 해당 행이나 `Change color`를 누릅니다. 먼저 `Apply to`에서 적용 범위를 선택하세요. 프로젝트 공통 색상은 `Project`, 선택한 작업 공간만의 색상은 `Workspace`를 선택합니다.
+3. 색상 견본이나 색상 선택기를 사용하거나 `#3B82F6` 같은 16진수 색상 코드를 입력하세요. `Random`을 누르면 임의의 색상이 선택됩니다. 변경 사항은 테두리에 바로 표시됩니다.
+4. `Save`로 저장합니다. `Cancel` 또는 Esc를 누르면 저장하지 않은 변경 사항이 취소됩니다.
+
+### 단축키
+
+작업 공간에서 Ctrl+K를 누르고 `Peacock`을 검색한 다음 아래 명령을 선택하세요.
+
+`Peacock: Change Workspace or Project Color`
+
+### 테두리 설정
+
+| 항목 | 설명 |
+|---|---|
+| `Style` | `Border`(네 면, 기본값), `Top bar`(위), `Bottom bar`(아래), `Top + bottom`(위아래) |
+| `Width` | 선 두께 1–12px(기본값 3px) |
+| `Active` | 활성 창의 불투명도 1–100%(기본값 100%) |
+| `Inactive` | 비활성 창의 불투명도 0–100%(기본값 50%) |
+
+### 색상 우선순위와 초기화
+
+목록에는 색상 견본과 설정 출처가 표시됩니다. `Default`는 테두리 없음, `Project`는 프로젝트 공통 색상, `Workspace`는 공통 색상보다 우선하는 개별 설정입니다.
+
+예를 들어 프로젝트를 파란색으로, 작업 공간 하나만 주황색으로 설정했다고 가정해 보세요. 파란색으로 되돌리려면 `Workspace`를 선택하고 `Reset`을 누릅니다. 프로젝트 공통 색상을 지우려면 `Project`를 선택하고 `Reset`을 누릅니다. 작업 공간별 설정은 유지됩니다. **초기화는 즉시 적용됩니다.**
+
+## 저장 방식과 제한 사항
+
+색상은 호스트 ID와 작업 공간 또는 프로젝트 ID를 기준으로 localStorage에 저장됩니다. 같은 브라우저 프로필과 출처를 사용하는 창끼리 공유하며 다른 컴퓨터나 브라우저와 동기화되지 않습니다. 프로젝트 색상을 불러오려면 호스트에 연결해야 합니다. Paseo의 URL 구조나 DOM이 바뀌면 표시 방식에 영향을 줄 수 있습니다.
+
+## 명령줄 및 로컬 설치
+
+설치 방법은 하나만 선택하세요. 로컬 설치 시 ZIP 파일을 풀고 `paseo-plugin.json`이 있는 폴더에서 PowerShell을 엽니다. 설치 후에도 폴더를 유지하세요. npm install이나 빌드는 필요하지 않습니다.
+
+### GitHub에서 설치
+
+```powershell
+paseo plugin install github:akikuno/paseo-peacock
+```
+
+### 로컬 폴더에서 설치
+
+```powershell
+paseo plugin install .
+```
+
+### 상태 확인, 로컬 변경 사항 다시 로드, 비활성화 또는 제거
+
+- `paseo plugin ls paseo-peacock`
+- `paseo plugin reload paseo-peacock`
+- `paseo plugin disable paseo-peacock`
+- `paseo plugin remove paseo-peacock`
+
+## 테스트
+
+Node.js 24로 모의 테스트를 실행합니다. 선택 사항인 Python 브라우저 테스트에는 Playwright와 Chromium이 필요하며 이 테스트도 모의 Paseo API를 사용합니다.
+
+```text
+node tests/client.mjs
+python tests/browser.py
+```
+
+Paseo 0.21.6 컴파일러로 빌드하고 모의 환경에서 테스트했습니다. 실제 Windows 기기에서는 아직 검증하지 않았습니다.
+
+---
+
+John Papa의 [Peacock for Visual Studio Code](https://github.com/johnpapa/vscode-peacock)에서 영감을 받아 독립적으로 개발한 플러그인입니다. 두 프로젝트와 제휴 관계가 없으며 공식 인증을 받지 않았습니다.

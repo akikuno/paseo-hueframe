@@ -1,0 +1,91 @@
+# Paseo Peacock
+
+[English](./README.md) · [日本語](./README.ja.md) · [简体中文](./README.zh-CN.md) · [繁體中文（台灣）](./README.zh-TW.md) · [한국어](./README.ko.md) · **Tiếng Việt**
+
+v0.1.3 preview · Windows desktop / Web · Yêu cầu Paseo 0.21.6 trở lên
+
+Đặt màu viền hoặc dải màu riêng cho từng không gian làm việc hoặc dự án để phân biệt các cửa sổ đang mở. Giao diện và thanh tiêu đề của Windows vẫn giữ nguyên. Không hỗ trợ Android và iOS.
+
+## Cài đặt và cập nhật
+
+Trong **Settings → Plugins**, bật tính năng plugin, chọn cài đặt từ nguồn rồi dán chuỗi sau.
+
+```text
+github:akikuno/paseo-peacock
+```
+
+Từ v0.1.3, bạn có thể đổi màu trong phần cài đặt. Nếu đã cài qua GitHub, hãy chạy lệnh sau trên máy đang chạy dịch vụ nền của Paseo để cập nhật.
+
+```powershell
+paseo plugin update paseo-peacock
+```
+
+## Đổi màu trong phần cài đặt
+
+1. Mở **Settings → Plugins → Paseo Peacock**. Trong `Workspace colors`, tìm theo tên không gian làm việc, dự án hoặc nhánh. `Current` đánh dấu không gian làm việc đang mở hoặc vừa mở gần nhất.
+2. Nhấn vào dòng tương ứng hoặc `Change color`. Trước tiên, chọn phạm vi trong `Apply to`. Chọn `Project` để đặt màu chung cho dự án hoặc `Workspace` để chỉ đổi màu cho không gian làm việc đã chọn.
+3. Chọn một ô màu, dùng bộ chọn màu, nhập mã màu như `#3B82F6` hoặc nhấn `Random` để chọn màu ngẫu nhiên. Bạn có thể xem trước đường viền khi điều chỉnh.
+4. Nhấn `Save` để lưu. Nhấn `Cancel` hoặc phím Esc để bỏ các thay đổi chưa lưu.
+
+### Phím tắt
+
+Khi đang mở một không gian làm việc, nhấn Ctrl+K, tìm `Peacock` rồi chọn lệnh sau.
+
+`Peacock: Change Workspace or Project Color`
+
+### Tùy chỉnh đường viền
+
+| Mục | Tùy chọn |
+|---|---|
+| `Style` | `Border` (bốn cạnh, mặc định), `Top bar` (trên), `Bottom bar` (dưới), `Top + bottom` (trên và dưới) |
+| `Width` | Độ dày từ 1 đến 12 px (mặc định 3 px) |
+| `Active` | Độ đục khi cửa sổ đang hoạt động, 1–100% (mặc định 100%) |
+| `Inactive` | Độ đục khi cửa sổ không hoạt động, 0–100% (mặc định 50%) |
+
+### Thứ tự ưu tiên và cách đặt lại màu
+
+Danh sách hiển thị ô màu và nguồn của màu đó. `Default` nghĩa là không có viền. `Project` dùng màu chung của dự án. `Workspace` dùng màu riêng và được ưu tiên hơn màu chung.
+
+Ví dụ, bạn đặt màu xanh dương cho dự án và màu cam cho một không gian làm việc. Để trở về màu xanh dương, chọn `Workspace` rồi nhấn `Reset`. Để xóa màu chung của dự án, chọn `Project` rồi nhấn `Reset`. Các màu riêng vẫn được giữ lại. **Thao tác đặt lại có hiệu lực ngay.**
+
+## Lưu trữ và giới hạn
+
+Màu được lưu trong localStorage theo ID máy chủ và ID không gian làm việc hoặc dự án. Các cửa sổ cùng nguồn và cùng hồ sơ trình duyệt dùng chung cài đặt. Dữ liệu không đồng bộ giữa các máy tính hay trình duyệt. Cần kết nối với máy chủ để lấy màu dự án. Thay đổi cấu trúc URL hoặc DOM của Paseo có thể ảnh hưởng đến cách hiển thị.
+
+## Cài đặt bằng dòng lệnh hoặc từ thư mục cục bộ
+
+Chỉ chọn một cách cài đặt. Nếu cài từ máy tính, hãy giải nén tệp ZIP và mở PowerShell trong thư mục chứa `paseo-plugin.json`. Giữ lại thư mục sau khi cài. Không cần chạy npm install hay biên dịch.
+
+### Cài từ GitHub
+
+```powershell
+paseo plugin install github:akikuno/paseo-peacock
+```
+
+### Cài từ thư mục cục bộ
+
+```powershell
+paseo plugin install .
+```
+
+### Kiểm tra trạng thái, tải lại thay đổi cục bộ, tắt hoặc gỡ plugin
+
+- `paseo plugin ls paseo-peacock`
+- `paseo plugin reload paseo-peacock`
+- `paseo plugin disable paseo-peacock`
+- `paseo plugin remove paseo-peacock`
+
+## Kiểm thử
+
+Chạy kiểm thử mô phỏng bằng Node.js 24. Bài kiểm thử trình duyệt tùy chọn bằng Python cần Playwright và Chromium, đồng thời cũng dùng API Paseo mô phỏng.
+
+```text
+node tests/client.mjs
+python tests/browser.py
+```
+
+Đã biên dịch bằng trình biên dịch Paseo 0.21.6 và kiểm thử trong môi trường mô phỏng. Chưa xác minh trên máy Windows thực tế.
+
+---
+
+Plugin độc lập lấy cảm hứng từ [Peacock for Visual Studio Code](https://github.com/johnpapa/vscode-peacock) của John Papa. Plugin không liên kết với hai dự án và không được hai dự án này bảo trợ.

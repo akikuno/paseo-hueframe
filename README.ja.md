@@ -1,0 +1,91 @@
+# Paseo Peacock
+
+[English](./README.md) · **日本語** · [简体中文](./README.zh-CN.md) · [繁體中文（台灣）](./README.zh-TW.md) · [한국어](./README.ko.md) · [Tiếng Việt](./README.vi.md)
+
+v0.1.3 preview · Windows desktop / Web · Paseo 0.21.6以上
+
+ワークスペースやプロジェクトごとに枠線の色を変えて、複数のウィンドウを見分けられます。テーマやWindowsのタイトルバーは変わりません。AndroidとiOSは非対応です。
+
+## インストールと更新
+
+「設定」→「プラグイン」でプラグイン機能を有効にし、「ソースからインストール」に次の文字列を貼り付けます。
+
+```text
+github:akikuno/paseo-peacock
+```
+
+設定画面から色を変更できるのはv0.1.3以降です。GitHubから導入した旧版を更新するには、Paseoのデーモンが動作するPCで次のコマンドを実行します。
+
+```powershell
+paseo plugin update paseo-peacock
+```
+
+## 設定画面から色を変える
+
+1. 「設定」→「プラグイン」→「Paseo Peacock」を開きます。`Workspace colors`でワークスペース名、プロジェクト名、ブランチ名を検索できます。`Current`は現在または直前に開いたワークスペースです。
+2. 対象の行か`Change color`を押します。最初に`Apply to`で、プロジェクト全体に適用する場合は`Project`、このワークスペースだけに適用する場合は`Workspace`を選びます。
+3. 色見本やカラーピッカーで色を選ぶと、枠線をプレビューできます。`#3B82F6`のようなカラーコードの入力や、`Random`によるランダム指定もできます。
+4. `Save`で保存します。`Cancel`またはEscキーで未保存の変更を破棄します。
+
+### ショートカット
+
+ワークスペースを開いた状態でCtrl＋Kを押し、`Peacock`を検索して次のコマンドを選びます。
+
+`Peacock: Change Workspace or Project Color`
+
+### 枠線の調整
+
+| 項目 | 設定内容 |
+|---|---|
+| `Style` | `Border`（四辺、初期設定）、`Top bar`（上）、`Bottom bar`（下）、`Top + bottom`（上下） |
+| `Width` | 線の太さ。1〜12px（初期値3px） |
+| `Active` | アクティブ時の不透明度。1〜100%（初期値100%） |
+| `Inactive` | 非アクティブ時の不透明度。0〜100%（初期値50%） |
+
+### 色の優先順位と元に戻す方法
+
+一覧には色見本と設定元が表示されます。`Default`は枠線なし、`Project`はプロジェクト共通の色、`Workspace`は共通の色より優先される個別の色です。
+
+例えば、プロジェクト全体を青にして、一つのワークスペースだけオレンジにしたとします。青に戻すには`Workspace`を選んで`Reset`を押します。共通の青を解除するには`Project`を選んで`Reset`を押します。個別の色は残ります。 **Resetは押した直後に反映されます。**
+
+## 保存と制約
+
+配色はホストIDとワークスペースIDまたはプロジェクトIDを組み合わせてlocalStorageに保存します。同じブラウザプロファイルとオリジンのウィンドウ間で共有し、別のPCやブラウザには同期しません。共通の色の取得にはホストへの接続が必要です。PaseoのURLやDOMの変更により表示に影響が出る場合があります。
+
+## CLIとローカルからのインストール
+
+導入方法は一つだけ選びます。ローカルから導入する場合はZIPを展開し、`paseo-plugin.json`のあるフォルダーでPowerShellを開きます。導入後もフォルダーは残してください。npm installやビルドは不要です。
+
+### GitHubから導入
+
+```powershell
+paseo plugin install github:akikuno/paseo-peacock
+```
+
+### ローカルフォルダーから導入
+
+```powershell
+paseo plugin install .
+```
+
+### 状態確認、ローカルの変更の再読み込み、無効化、削除
+
+- `paseo plugin ls paseo-peacock`
+- `paseo plugin reload paseo-peacock`
+- `paseo plugin disable paseo-peacock`
+- `paseo plugin remove paseo-peacock`
+
+## 検証
+
+模擬テストはNode.js 24で実行します。任意のPythonブラウザテストにはPlaywrightとChromiumが必要です。こちらもPaseoのAPIを模擬しています。
+
+```text
+node tests/client.mjs
+python tests/browser.py
+```
+
+Paseo 0.21.6のコンパイラでビルドし、模擬環境で検証しました。Windows実機での動作は未確認です。
+
+---
+
+John Papa氏の[Peacock for Visual Studio Code](https://github.com/johnpapa/vscode-peacock)に着想を得て独自に実装した非公式プラグインです。PeacockおよびPaseoの開発元とは提携していません。

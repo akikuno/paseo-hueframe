@@ -1,66 +1,91 @@
 # Paseo Peacock
 
-v0.1.3 preview · Windows desktop / Web · Paseo 0.21.6以上を対象
+**English** · [日本語](./README.ja.md) · [简体中文](./README.zh-CN.md) · [繁體中文（台灣）](./README.zh-TW.md) · [한국어](./README.ko.md) · [Tiếng Việt](./README.vi.md)
 
-Paseoのワークスペースやプロジェクトを、ウィンドウ内側の枠線で区別します。本文やテーマの配色は維持します。Windows標準のタイトルバーは変更しません。
+v0.1.3 preview · Windows desktop / Web · Requires Paseo 0.21.6 or later
 
-Paseo Peacockは、John Papa氏の[Peacock for Visual Studio Code](https://github.com/johnpapa/vscode-peacock)に着想を得て、Paseo向けに独自に実装した非公式プラグインです。PeacockおよびPaseoの開発元とは提携していません。
+Give each workspace or project a colored border or stripe so you can tell open windows apart. The theme and Windows title bar stay unchanged. Android and iOS are not supported.
 
-Paseo Peacock is an independent plugin inspired by John Papa’s Peacock for Visual Studio Code. It is not affiliated with or endorsed by either project.
+## Install or update
 
-## GitHubからインストール
-
-PaseoのSettings → Pluginsでプラグイン機能を有効にし、インストール元に次の文字列を貼り付けます。
+In **Settings → Plugins**, enable plugins, choose the option to install from source and paste the following identifier.
 
 ```text
 github:akikuno/paseo-peacock
 ```
 
-CLIを使う場合は、Paseoのデーモンが動作するPCで次のコマンドを実行します。
+Already installed? Update to v0.1.3 or later to change colors from Settings. For a GitHub installation, run this on the computer hosting the Paseo daemon.
+
+```powershell
+paseo plugin update paseo-peacock
+```
+
+## Change a color in Settings
+
+1. Open **Settings → Plugins → Paseo Peacock**. Under **Workspace colors**, search by workspace, project or branch. `Current` marks the current or most recently opened workspace.
+2. Click the row or **Change color**. In **Apply to**, choose `Project` for a shared color or `Workspace` for just this workspace. Choose the scope before editing.
+3. Pick a swatch, open the color picker, enter a hex value such as `#3B82F6`, or click **Random**. Preview the border as you edit.
+4. Click **Save** to apply. **Cancel** or **Esc** discards unsaved changes.
+
+### Shortcut
+
+With a workspace open, press **Ctrl+K**, search for `Peacock` and select
+
+`Peacock: Change Workspace or Project Color`
+
+### Appearance
+
+| Control | Options |
+|---|---|
+| `Style` | `Border` (all four sides, default), `Top bar`, `Bottom bar`, or `Top + bottom` |
+| `Width` | Line width, 1–12 px (default 3 px) |
+| `Active` | Opacity when focused, 1–100% (default 100%) |
+| `Inactive` | Opacity when unfocused, 0–100% (default 50%) |
+
+### How colors and Reset work
+
+The list shows a swatch and the source of the color. `Default` means no border. `Project` is inherited. `Workspace` overrides the project color.
+
+For example, set a project to blue and one workspace to orange. To restore blue, select `Workspace` and click **Reset**. To remove the shared blue, choose `Project` and click **Reset**. Individual overrides remain. **Reset takes effect immediately.**
+
+## Storage and limitations
+
+Colors are saved in localStorage by host and workspace or project ID. Windows in the same browser profile and origin share them. They do not sync across PCs or browsers. Project colors require access to the host. Changes to Paseo’s routes or DOM may affect the border.
+
+## CLI and local installation
+
+Use one installation method. For a local copy, extract the ZIP, open PowerShell in the folder containing `paseo-plugin.json`, and keep the folder after installation. No npm install or build is needed.
+
+### GitHub
 
 ```powershell
 paseo plugin install github:akikuno/paseo-peacock
-paseo plugin ls paseo-peacock
 ```
 
-更新するには `paseo plugin update paseo-peacock` を実行します。GitHubからのインストールとローカルからのインストールはどちらか一方を選んでください。
-
-## ローカルからインストール（任意）
-
-Paseoのデーモンが動作するPCにZIPを展開し、paseo-plugin.jsonのあるpaseo-peacockフォルダーでPowerShellを開きます。プラグイン機能を有効にしてから実行してください。
+### Local folder
 
 ```powershell
 paseo plugin install .
-paseo plugin ls paseo-peacock
 ```
 
-プラグイン本体にnpm installやビルドは不要です。展開先はインストール後も残してください。更新が反映されないときはpaseo plugin reload paseo-peacockを実行し、Paseoの画面を再読み込みしてください。
+### Check status, reload local changes, disable or remove
 
-## 操作
+- `paseo plugin ls paseo-peacock`
+- `paseo plugin reload paseo-peacock`
+- `paseo plugin disable paseo-peacock`
+- `paseo plugin remove paseo-peacock`
 
-1. 「設定」→「プラグイン」→「Paseo Peacock」を開き、Workspace colorsの一覧で対象の行またはChange colorを押します。プロジェクト名、ワークスペース名、ブランチ名で検索できます。現在または直前に開いたワークスペースを先頭に表示します。
-2. Apply toでWorkspaceまたはProjectを選びます。プロジェクトに属さない場合はWorkspaceのみ選択できます。
-3. 色見本、カラーピッカー、#RRGGBB、Randomのいずれかで色を選びます。
-4. Styleで四辺、上、下、上下を選びます。Widthは1〜12px、ActiveとInactiveはフォーカス時と非フォーカス時の不透明度です。
-5. Saveで保存、CancelまたはEscで破棄、Resetで選択中の単位の設定をすぐに削除します。
+## Testing
 
-一覧の色見本とカラーコードが現在の設定です。Defaultは未設定、Projectはプロジェクトから継承、Workspaceは個別指定を示します。作業中はCtrl＋KでPeacockを検索し、Peacock: Change Workspace or Project Colorからも同じ画面を開けます。
+Run the mock tests with Node.js 24. The optional Python browser test requires Playwright and Chromium and also uses a simulated Paseo API.
 
-ワークスペース指定がプロジェクト指定に優先します。プロジェクト色に戻すにはWorkspaceを選んでResetします。設定がないときは無色です。同じワークスペースを複数のウィンドウで開くと同じ色になります。
-
-## 保存と制約
-
-配色はホストIDとワークスペースIDまたはプロジェクトIDを組み合わせ、クライアントのlocalStorageに保存します。同一オリジン・同一プロファイルの画面間で共有します。別PCや別ブラウザには同期しません。プロジェクト色があるときはPaseoから所属を取得します。接続できない場合、その色が反映されないことがあります。
-
-デスクトップとWebの画面URLおよびDOMを利用しています。画面遷移は約180msごとに確認します。Paseoの仕様変更で動作しなくなる場合があります。AndroidとiOSには表示しません。無効化すると枠線は消え、保存済み設定は残ります。
-
-```powershell
-paseo plugin disable paseo-peacock
-paseo plugin remove paseo-peacock
+```text
+node tests/client.mjs
+python tests/browser.py
 ```
 
-## 検証
+Built with the Paseo 0.21.6 compiler and tested with a simulated host. Windows desktop behavior has not been verified on a physical device.
 
-Node.js 24で `node tests/client.mjs` を実行します。PaseoとDOMを模擬したテストです。ブラウザ用のテストはPython環境にPlaywrightとChromiumを導入し、`python tests/browser.py` で実行します。こちらもPaseoのAPIは模擬しています。
+---
 
-実機確認では2つのウィンドウに別の色を設定し、切り替え、再起動、最大化、端のクリック、無効化を確認してください。Paseo 0.21.6のコンパイラでビルドし、生成したclientBundleでも模擬テストを実施済みです。Windows実機では未検証です。
+An independent plugin inspired by John Papa’s [Peacock for Visual Studio Code](https://github.com/johnpapa/vscode-peacock). Not affiliated with or endorsed by either project.
