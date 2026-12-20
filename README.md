@@ -4,6 +4,10 @@ v0.1.0 preview · Windows desktop / Web · Paseo 0.22.1以上を対象
 
 Paseoのワークスペースやプロジェクトを、ウィンドウ内側の枠線で区別します。本文やテーマの配色は維持します。Windows標準のタイトルバーは変更しません。
 
+Paseo Peacockは、John Papa氏の[Peacock for Visual Studio Code](https://github.com/johnpapa/vscode-peacock)に着想を得て、Paseo向けに独自に実装した非公式プラグインです。PeacockおよびPaseoの開発元とは提携していません。
+
+Paseo Peacock is an independent plugin inspired by John Papa’s Peacock for Visual Studio Code. It is not affiliated with or endorsed by either project.
+
 ## GitHubからインストール
 
 PaseoのSettings → Pluginsでプラグイン機能を有効にし、インストール元に次の文字列を貼り付けます。
