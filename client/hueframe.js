@@ -221,15 +221,35 @@ export function activate(client, makeSettings) {
       for(const fn of listeners) fn();
     }
   }
-  const navigate=()=>sync();
+  const navigate=()=>checkLocation();
   const events={focus:paint,blur:paint,popstate:navigate,hashchange:navigate,storage};
   for (const [event,fn] of Object.entries(events)) window.addEventListener(event,fn);
-  // pushState/replaceState do not fire popstate. Do not monkey-patch shared history.
-  const timer=window.setInterval(navigate,180);
-  sync();
+  // currententrychange also covers pushState/replaceState without patching history.
+  const navigation=window.navigation?.currentEntry ? window.navigation : null;
+  let timer, lastPath, lastHash;
+  function checkLocation() {
+    if (lastPath===location.pathname && lastHash===location.hash) return;
+    lastPath=location.pathname;
+    lastHash=location.hash;
+    sync();
+  }
+  function visibility() {
+    if (timer!==undefined) window.clearInterval(timer);
+    timer=undefined;
+    if (document.hidden) return;
+    sync();
+    lastPath=location.pathname;
+    lastHash=location.hash;
+    if (!navigation) timer=window.setInterval(checkLocation,180);
+  }
+  navigation?.addEventListener("currententrychange",navigate);
+  document.addEventListener("visibilitychange",visibility);
+  visibility();
   return ()=>{
     active=false;
-    window.clearInterval(timer);
+    if (timer!==undefined) window.clearInterval(timer);
+    navigation?.removeEventListener("currententrychange",navigate);
+    document.removeEventListener("visibilitychange",visibility);
     for (const [event,fn] of Object.entries(events)) window.removeEventListener(event,fn);
     listeners.clear(); unregisterSettings?.(); close(); frame.remove(); unregister();
   };

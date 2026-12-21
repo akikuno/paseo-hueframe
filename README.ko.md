@@ -2,7 +2,7 @@
 
 [English](./README.md) · [日本語](./README.ja.md) · [简体中文](./README.zh-CN.md) · [繁體中文（台灣）](./README.zh-TW.md) · **한국어** · [Tiếng Việt](./README.vi.md)
 
-v0.3.1 · Desktop / Web · Paseo 0.21.6 이상 필요
+v0.3.2 · Desktop / Web · Paseo 0.21.6 이상 필요
 
 작업 공간이나 프로젝트마다 테두리 또는 가로선 색상을 지정해 여러 창을 구분할 수 있습니다. 테마와 운영체제의 제목 표시줄은 그대로 유지됩니다. Android와 iOS는 지원하지 않습니다.
 

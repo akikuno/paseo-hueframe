@@ -28,9 +28,10 @@ function createWindow(id){
     getElementById(k){return fields[k]??=new Element()}
   }
   const elements=[];
-  const document={body:new Element(),hasFocus:()=>focused,createElement(){const el=new Element();elements.push(el);return el}};
+  const document={body:new Element(),hasFocus:()=>focused,createElement(){const el=new Element();elements.push(el);return el},
+    addEventListener(k,fn){events[k]=fn},removeEventListener(k){delete events[k]}};
   let tick,command,focused=true,resolveSlow;
-  const window={addEventListener(k,fn){events[k]=fn},removeEventListener(k){delete events[k]},setInterval(fn){tick=fn},clearInterval(){tick=null}};
+  const window={addEventListener(k,fn){events[k]=fn},removeEventListener(k){delete events[k]},setInterval(fn){tick=fn;return 1},clearInterval(){tick=null}};
   const location={hash:'',pathname:'/h/local/workspace/'+id};
   const ctx=vm.createContext({window,document,location,localStorage:storage,Option:class{},atob,TextDecoder});
   const factory=vm.runInContext(src,ctx);
@@ -68,7 +69,9 @@ function createWindow(id){
     },
     renders:()=>renders,
     blur(){focused=false;events.blur()},
-    go(path){location.pathname=path;tick()},
+    hide(){document.hidden=true;events.visibilitychange();assert(!tick)},
+    show(){document.hidden=false;events.visibilitychange();assert(tick)},
+    go(path){location.pathname=path;tick?.()},
     open(name){command.onSelect({workspace:{id:name,hostId:'local',projectId:'P',name}})},
     finish(){resolveSlow({projectId:'P'})},
     clean(){assert(!settings&&!tick&&!command&&!elements[0].isConnected);assert.deepEqual(events,{})}
@@ -93,6 +96,8 @@ a.open('one');
 const x=a.fields,y=b.fields;
 x.hex.value='#ff0000';x.hex.oninput();x.save.onclick();
 assert.equal(a.frame.style.borderColor,'#ff0000');
+a.hide();a.go('/settings');a.show();assert(!a.frame.isConnected);
+a.go('/h/local/workspace/one');assert.equal(a.frame.style.borderColor,'#ff0000');
 assert.equal(a.frame.style.borderWidth,'3px');
 assert(!b.frame.isConnected);
 a.blur();assert.equal(a.frame.style.opacity,'0.5');

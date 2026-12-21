@@ -2,7 +2,7 @@
 
 [English](./README.md) · **日本語** · [简体中文](./README.zh-CN.md) · [繁體中文（台灣）](./README.zh-TW.md) · [한국어](./README.ko.md) · [Tiếng Việt](./README.vi.md)
 
-v0.3.1 · Desktop / Web · Paseo 0.21.6以上
+v0.3.2 · Desktop / Web · Paseo 0.21.6以上
 
 ワークスペースやプロジェクトごとに枠線の色を変えて、複数のウィンドウを見分けられます。テーマやOSのタイトルバーは変わりません。AndroidとiOSは非対応です。
 
