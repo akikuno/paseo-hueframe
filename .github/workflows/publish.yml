@@ -26,7 +26,7 @@ jobs:
           set -eu
           mkdir -p dist/client
           cp index.client.tsx paseo-plugin.json README*.md dist/
-          cp client/peacock.js dist/client/
+          cp client/peacock.js client/settings.tsx dist/client/
           node <<'NODE'
           const fs = require('node:fs');
           const manifest = require('./dist/paseo-plugin.json');
@@ -37,12 +37,13 @@ jobs:
               process.env.RELEASE_TAG !== 'v' + version) throw Error('Release tag must match plugin description');
           fs.writeFileSync('dist/package.json', JSON.stringify({
             name: manifest.id, version, description,
-            repository: { type: 'git', url: 'git+https://github.com/akikuno/paseo-peacock.git' },
+            repository: { type: 'git', url: 'git+https://github.com/akikuno/paseo-hueframe.git' },
             license: 'UNLICENSED'
           }, null, 2) + '\n');
           NODE
           (cd dist && npm pack --ignore-scripts --pack-destination ..)
           tar -tzf paseo-peacock-*.tgz
+          tar -tzf paseo-peacock-*.tgz package/client/settings.tsx
       - uses: actions/upload-artifact@v4
         with:
           name: npm-package
@@ -51,7 +52,7 @@ jobs:
 
   publish:
     needs: package
-    if: github.event_name == 'release' && github.repository == 'akikuno/paseo-peacock'
+    if: github.event_name == 'release' && github.repository == 'akikuno/paseo-hueframe'
     runs-on: ubuntu-latest
     permissions:
       contents: read

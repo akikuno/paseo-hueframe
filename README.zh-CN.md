@@ -2,7 +2,7 @@
 
 [English](./README.md) · [日本語](./README.ja.md) · **简体中文** · [繁體中文（台灣）](./README.zh-TW.md) · [한국어](./README.ko.md) · [Tiếng Việt](./README.vi.md)
 
-v0.1.4 preview · Windows desktop / Web · 需要 Paseo 0.21.6 或更高版本
+v0.2.0 preview · Windows desktop / Web · 需要 Paseo 0.21.6 或更高版本
 
 为工作区或项目设置不同颜色的边框或横线，方便区分同时打开的窗口。主题和 Windows 标题栏保持不变。不支持 Android 和 iOS。
 
@@ -11,7 +11,7 @@ v0.1.4 preview · Windows desktop / Web · 需要 Paseo 0.21.6 或更高版本
 在「设置 → 插件」中启用插件，选择从源安装，粘贴以下标识符。
 
 ```text
-github:akikuno/paseo-peacock
+github:akikuno/paseo-hueframe
 ```
 
 从 v0.1.3 开始，可以在设置中更改颜色。如果之前通过 GitHub 安装，请在运行 Paseo 守护进程的电脑上执行以下命令更新。
@@ -59,7 +59,7 @@ paseo plugin update paseo-peacock
 ### 通过 GitHub 安装
 
 ```powershell
-paseo plugin install github:akikuno/paseo-peacock
+paseo plugin install github:akikuno/paseo-hueframe
 ```
 
 ### 从本地文件夹安装
