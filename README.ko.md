@@ -2,9 +2,9 @@
 
 [English](./README.md) · [日本語](./README.ja.md) · [简体中文](./README.zh-CN.md) · [繁體中文（台灣）](./README.zh-TW.md) · **한국어** · [Tiếng Việt](./README.vi.md)
 
-v0.3.0 preview · Windows desktop / Web · Paseo 0.21.6 이상 필요
+v0.3.1 · Desktop / Web · Paseo 0.21.6 이상 필요
 
-작업 공간이나 프로젝트마다 테두리 또는 가로선 색상을 지정해 여러 창을 구분할 수 있습니다. 테마와 Windows 제목 표시줄은 그대로 유지됩니다. Android와 iOS는 지원하지 않습니다.
+작업 공간이나 프로젝트마다 테두리 또는 가로선 색상을 지정해 여러 창을 구분할 수 있습니다. 테마와 운영체제의 제목 표시줄은 그대로 유지됩니다. Android와 iOS는 지원하지 않습니다.
 
 ![산호색, 노란색, 민트색 테두리로 구분한 세 작업 공간](./assets/overview-en.png)
 
@@ -33,7 +33,7 @@ paseo plugin update paseo-hueframe
 
 ### 단축키
 
-작업 공간에서 Ctrl+K를 누르고 `HueFrame`을 검색한 다음 아래 명령을 선택하세요.
+작업 공간에서 macOS에서는 ⌘K, Windows와 Linux에서는 Ctrl+K를 누르고 `HueFrame`을 검색한 다음 아래 명령을 선택하세요.
 
 `HueFrame: Change Workspace or Project Color`
 
@@ -88,7 +88,7 @@ node tests/client.mjs
 python tests/browser.py
 ```
 
-Paseo 0.21.6 컴파일러로 빌드하고 모의 환경에서 테스트했습니다. 실제 Windows 기기에서는 아직 검증하지 않았습니다.
+Paseo 0.21.6으로 빌드하고 Windows의 Chrome에서 모의 Paseo 환경으로 테스트했습니다. Windows에서 플러그인 시작을 확인했습니다. Windows, macOS, Linux 데스크톱 앱의 화면 표시는 아직 확인하지 않았습니다.
 
 ---
 

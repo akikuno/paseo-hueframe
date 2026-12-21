@@ -2,9 +2,9 @@
 
 [English](./README.md) · [日本語](./README.ja.md) · [简体中文](./README.zh-CN.md) · [繁體中文（台灣）](./README.zh-TW.md) · [한국어](./README.ko.md) · **Tiếng Việt**
 
-v0.3.0 preview · Windows desktop / Web · Yêu cầu Paseo 0.21.6 trở lên
+v0.3.1 · Desktop / Web · Yêu cầu Paseo 0.21.6 trở lên
 
-Đặt màu viền hoặc dải màu riêng cho từng không gian làm việc hoặc dự án để phân biệt các cửa sổ đang mở. Giao diện và thanh tiêu đề của Windows vẫn giữ nguyên. Không hỗ trợ Android và iOS.
+Đặt màu viền hoặc dải màu riêng cho từng không gian làm việc hoặc dự án để phân biệt các cửa sổ đang mở. Giao diện và thanh tiêu đề của hệ điều hành vẫn giữ nguyên. Không hỗ trợ Android và iOS.
 
 ![Ba không gian làm việc với viền màu san hô, vàng và xanh bạc hà](./assets/overview-en.png)
 
@@ -33,7 +33,7 @@ paseo plugin update paseo-hueframe
 
 ### Phím tắt
 
-Khi đang mở một không gian làm việc, nhấn Ctrl+K, tìm `HueFrame` rồi chọn lệnh sau.
+Khi đang mở một không gian làm việc, nhấn ⌘K trên macOS hoặc Ctrl+K trên Windows và Linux, tìm `HueFrame` rồi chọn lệnh sau.
 
 `HueFrame: Change Workspace or Project Color`
 
@@ -88,7 +88,7 @@ node tests/client.mjs
 python tests/browser.py
 ```
 
-Đã biên dịch bằng trình biên dịch Paseo 0.21.6 và kiểm thử trong môi trường mô phỏng. Chưa xác minh trên máy Windows thực tế.
+Đã biên dịch bằng Paseo 0.21.6 và kiểm thử trong Chrome trên Windows với môi trường Paseo mô phỏng. Plugin khởi chạy được trên Windows. Chưa kiểm tra giao diện ứng dụng máy tính trên Windows, macOS hay Linux.
 
 ---
 

@@ -2,9 +2,9 @@
 
 **English** · [日本語](./README.ja.md) · [简体中文](./README.zh-CN.md) · [繁體中文（台灣）](./README.zh-TW.md) · [한국어](./README.ko.md) · [Tiếng Việt](./README.vi.md)
 
-v0.3.0 preview · Windows desktop / Web · Requires Paseo 0.21.6 or later
+v0.3.1 · Desktop / Web · Requires Paseo 0.21.6 or later
 
-Give each workspace or project a colored border or stripe so you can tell open windows apart. The theme and Windows title bar stay unchanged. Android and iOS are not supported.
+Give each workspace or project a colored border or stripe so you can tell open windows apart. The theme and system title bar stay unchanged. Android and iOS are not supported.
 
 ![Three workspaces with coral, yellow and mint borders](./assets/overview-en.png)
 
@@ -33,7 +33,7 @@ paseo plugin update paseo-hueframe
 
 ### Shortcut
 
-With a workspace open, press **Ctrl+K**, search for `HueFrame` and select
+With a workspace open, press **⌘K** on macOS or **Ctrl+K** on Windows and Linux, search for `HueFrame` and select
 
 `HueFrame: Change Workspace or Project Color`
 
@@ -88,7 +88,7 @@ node tests/client.mjs
 python tests/browser.py
 ```
 
-Built with the Paseo 0.21.6 compiler and tested with a simulated host. Windows desktop behavior has not been verified on a physical device.
+Built with Paseo 0.21.6 and tested in Chrome on Windows using a simulated Paseo host. The plugin starts on Windows. The desktop UI has not been verified on Windows, macOS or Linux.
 
 ---
 

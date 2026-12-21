@@ -2,9 +2,9 @@
 
 [English](./README.md) · [日本語](./README.ja.md) · [简体中文](./README.zh-CN.md) · **繁體中文（台灣）** · [한국어](./README.ko.md) · [Tiếng Việt](./README.vi.md)
 
-v0.3.0 preview · Windows desktop / Web · 需要 Paseo 0.21.6 或更新版本
+v0.3.1 · Desktop / Web · 需要 Paseo 0.21.6 或更新版本
 
-為各個工作區或專案設定不同顏色的外框或橫線，方便辨識同時開啟的視窗。佈景主題和 Windows 標題列維持不變。不支援 Android 和 iOS。
+為各個工作區或專案設定不同顏色的外框或橫線，方便辨識同時開啟的視窗。佈景主題和系統標題列維持不變。不支援 Android 和 iOS。
 
 ![以珊瑚色、黃色和薄荷色外框區分三個工作區](./assets/overview-en.png)
 
@@ -33,7 +33,7 @@ paseo plugin update paseo-hueframe
 
 ### 快速鍵
 
-開啟工作區後按 Ctrl+K，搜尋 `HueFrame` 並選取下列指令。
+開啟工作區後按 ⌘K（macOS）或 Ctrl+K（Windows 和 Linux），搜尋 `HueFrame` 並選取下列指令。
 
 `HueFrame: Change Workspace or Project Color`
 
@@ -88,7 +88,7 @@ node tests/client.mjs
 python tests/browser.py
 ```
 
-已使用 Paseo 0.21.6 編譯器建置並完成模擬測試。尚未在 Windows 實機上驗證。
+使用 Paseo 0.21.6 建置，並在 Windows 的 Chrome 瀏覽器中使用模擬的 Paseo 環境測試。已確認外掛程式可在 Windows 上啟動。尚未在 Windows、macOS 或 Linux 桌面應用程式中驗證畫面顯示。
 
 ---
 

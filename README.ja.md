@@ -2,9 +2,9 @@
 
 [English](./README.md) · **日本語** · [简体中文](./README.zh-CN.md) · [繁體中文（台灣）](./README.zh-TW.md) · [한국어](./README.ko.md) · [Tiếng Việt](./README.vi.md)
 
-v0.3.0 preview · Windows desktop / Web · Paseo 0.21.6以上
+v0.3.1 · Desktop / Web · Paseo 0.21.6以上
 
-ワークスペースやプロジェクトごとに枠線の色を変えて、複数のウィンドウを見分けられます。テーマやWindowsのタイトルバーは変わりません。AndroidとiOSは非対応です。
+ワークスペースやプロジェクトごとに枠線の色を変えて、複数のウィンドウを見分けられます。テーマやOSのタイトルバーは変わりません。AndroidとiOSは非対応です。
 
 ![サンゴ色、黄色、ミント色の枠で区別した3つのワークスペース](./assets/overview-ja.png)
 
@@ -33,7 +33,7 @@ paseo plugin update paseo-hueframe
 
 ### ショートカット
 
-ワークスペースを開いた状態でCtrl＋Kを押し、`HueFrame`を検索して次のコマンドを選びます。
+ワークスペースを開いた状態でmacOSでは⌘K、Windows・LinuxではCtrl＋Kを押し、`HueFrame`を検索して次のコマンドを選びます。
 
 `HueFrame: Change Workspace or Project Color`
 
@@ -88,7 +88,7 @@ node tests/client.mjs
 python tests/browser.py
 ```
 
-Paseo 0.21.6のコンパイラでビルドし、模擬環境で検証しました。Windows実機での動作は未確認です。
+Paseo 0.21.6でビルドし、Windows上のChromeでPaseoの模擬環境を使ってテストしました。Windowsではプラグインの起動も確認しています。デスクトップ版の画面表示はWindows・macOS・Linuxとも未確認です。
 
 ---
 
