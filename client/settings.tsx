@@ -1,5 +1,7 @@
 import { useState, useEffect } from "react";
 import { Text, View, Pressable, TextInput } from "react-native";
+import { Icon } from "@getpaseo/plugin/client/ui";
+import logo from "./hueframe.svg";
 import { useWorkspace, useWorkspaces, type PluginSurfaceProps, type WorkspaceRef } from "@getpaseo/plugin/client";
 
 type Target = {
@@ -53,7 +55,10 @@ export function makeSettings(editor: Editor) {
     });
     const c=theme.colors;
     return <View style={{gap:10}}>
-      <Text style={{color:c.foreground,fontWeight:"600",fontSize:17}}>Workspace colors</Text>
+      <View style={{flexDirection:"row",alignItems:"center",gap:10}}>
+        <Icon icon={{svg:logo}} size={32} />
+        <Text style={{color:c.foreground,fontWeight:"600",fontSize:17}}>Workspace colors</Text>
+      </View>
       <Text style={{color:c.foregroundMuted}}>Select a workspace, choose Workspace or Project, then pick a color and press Save. Reset removes the selected override.</Text>
       <TextInput placeholder="Find a workspace, project or branch" value={query} onChangeText={setQuery}
         placeholderTextColor={c.foregroundMuted} style={{color:c.foreground,borderColor:c.border,borderWidth:1,borderRadius:8,padding:10}}/>

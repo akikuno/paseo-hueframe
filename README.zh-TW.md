@@ -6,6 +6,8 @@ v0.3.0 preview · Windows desktop / Web · 需要 Paseo 0.21.6 或更新版本
 
 為各個工作區或專案設定不同顏色的外框或橫線，方便辨識同時開啟的視窗。佈景主題和 Windows 標題列維持不變。不支援 Android 和 iOS。
 
+![以珊瑚色、黃色和薄荷色外框區分三個工作區](./assets/overview-en.png)
+
 ## 安裝與更新
 
 在「設定 → 外掛程式」中啟用外掛程式，選擇從來源安裝，貼上下列識別碼。
@@ -26,6 +28,8 @@ paseo plugin update paseo-hueframe
 2. 按一下該列或 `Change color`。先在 `Apply to` 選擇套用範圍。選擇 `Project` 可設定專案共用色，選擇 `Workspace` 則只會變更所選工作區的顏色。
 3. 按一下色票、使用選色器、輸入十六進位色碼（例如 `#3B82F6`），或按 `Random` 隨機選色。調整時可即時預覽外框。
 4. 按 `Save` 儲存。按 `Cancel` 或 Esc 可放棄尚未儲存的變更。
+
+![HueFrame 色彩設定與四種外框樣式](./assets/detail-en.png)
 
 ### 快速鍵
 

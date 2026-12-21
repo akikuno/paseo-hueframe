@@ -41,6 +41,7 @@ function createWindow(id){
   }));
   function jsx(type,props){return typeof type==='function'?type(props):{type,props}}
   const modules={
+    '@getpaseo/plugin/client/ui':{Icon:'Icon'},
     'react/jsx-runtime':{jsx,jsxs:jsx},
     react:{useState:x=>typeof x==='string'?[query,v=>query=v]:[0,()=>renders++],
            useEffect:fn=>{if(!unsubscribe) unsubscribe=fn()}},
@@ -60,6 +61,8 @@ function createWindow(id){
     rows(search=''){
       assert.equal(settings.id,'colors');
       const render=()=>settings.Component({host:{id:'local'},theme:{colors:{}}}).props.children;
+      const logo=render()[0].props.children.find(el=>el.type==='Icon');
+      assert.match(logo.props.icon.svg, /<svg\b/);
       render().find(el=>el?.type==='TextInput').props.onChangeText(search);
       return render().flat().filter(el=>el?.type==='Pressable').map(el=>el.props);
     },

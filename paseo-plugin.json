@@ -1,6 +1,13 @@
 {
   "id": "paseo-hueframe",
   "name": "HueFrame",
+  "icon": "assets/icon.png",
+  "media": ["assets/overview-en.png", "assets/detail-en.png"],
+  "translations": {
+    "ja": {
+      "media": ["assets/overview-ja.png", "assets/detail-ja.png"]
+    }
+  },
   "description": "v0.3.0 — Identify each workspace or project by a colored window border or stripe on desktop and web.",
   "requirements": { "paseo": ">=0.21.6" }
 }

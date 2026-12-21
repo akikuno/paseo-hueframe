@@ -26,7 +26,8 @@ jobs:
           set -eu
           mkdir -p dist/client
           cp index.client.tsx paseo-plugin.json README*.md dist/
-          cp client/hueframe.js client/settings.tsx dist/client/
+          cp client/hueframe.js client/settings.tsx client/hueframe.svg client/svg.d.ts dist/client/
+          cp -R assets dist/
           node <<'NODE'
           const fs = require('node:fs');
           const manifest = require('./dist/paseo-plugin.json');
@@ -43,7 +44,8 @@ jobs:
           NODE
           (cd dist && npm pack --ignore-scripts --pack-destination ..)
           tar -tzf paseo-hueframe-*.tgz
-          tar -tzf paseo-hueframe-*.tgz package/client/settings.tsx
+          tar -tzf paseo-hueframe-*.tgz package/client/settings.tsx package/client/hueframe.svg \
+            package/assets/icon.png package/assets/overview-{en,ja}.png package/assets/detail-{en,ja}.png
       - uses: actions/upload-artifact@v4
         with:
           name: npm-package

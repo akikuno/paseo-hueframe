@@ -6,6 +6,8 @@ v0.3.0 preview · Windows desktop / Web · Yêu cầu Paseo 0.21.6 trở lên
 
 Đặt màu viền hoặc dải màu riêng cho từng không gian làm việc hoặc dự án để phân biệt các cửa sổ đang mở. Giao diện và thanh tiêu đề của Windows vẫn giữ nguyên. Không hỗ trợ Android và iOS.
 
+![Ba không gian làm việc với viền màu san hô, vàng và xanh bạc hà](./assets/overview-en.png)
+
 ## Cài đặt và cập nhật
 
 Trong **Settings → Plugins**, bật tính năng plugin, chọn cài đặt từ nguồn rồi dán chuỗi sau.
@@ -26,6 +28,8 @@ paseo plugin update paseo-hueframe
 2. Nhấn vào dòng tương ứng hoặc `Change color`. Trước tiên, chọn phạm vi trong `Apply to`. Chọn `Project` để đặt màu chung cho dự án hoặc `Workspace` để chỉ đổi màu cho không gian làm việc đã chọn.
 3. Chọn một ô màu, dùng bộ chọn màu, nhập mã màu như `#3B82F6` hoặc nhấn `Random` để chọn màu ngẫu nhiên. Bạn có thể xem trước đường viền khi điều chỉnh.
 4. Nhấn `Save` để lưu. Nhấn `Cancel` hoặc phím Esc để bỏ các thay đổi chưa lưu.
+
+![Cài đặt màu và bốn kiểu viền của HueFrame](./assets/detail-en.png)
 
 ### Phím tắt
 

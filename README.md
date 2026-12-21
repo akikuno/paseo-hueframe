@@ -6,6 +6,8 @@ v0.3.0 preview · Windows desktop / Web · Requires Paseo 0.21.6 or later
 
 Give each workspace or project a colored border or stripe so you can tell open windows apart. The theme and Windows title bar stay unchanged. Android and iOS are not supported.
 
+![Three workspaces with coral, yellow and mint borders](./assets/overview-en.png)
+
 ## Install or update
 
 In **Settings → Plugins**, enable plugins, choose the option to install from source and paste the following identifier.
@@ -26,6 +28,8 @@ paseo plugin update paseo-hueframe
 2. Click the row or **Change color**. In **Apply to**, choose `Project` for a shared color or `Workspace` for just this workspace. Choose the scope before editing.
 3. Pick a swatch, open the color picker, enter a hex value such as `#3B82F6`, or click **Random**. Preview the border as you edit.
 4. Click **Save** to apply. **Cancel** or **Esc** discards unsaved changes.
+
+![HueFrame color settings and four border styles](./assets/detail-en.png)
 
 ### Shortcut
 

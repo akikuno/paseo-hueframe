@@ -6,6 +6,8 @@ v0.3.0 preview · Windows desktop / Web · 需要 Paseo 0.21.6 或更高版本
 
 为工作区或项目设置不同颜色的边框或横线，方便区分同时打开的窗口。主题和 Windows 标题栏保持不变。不支持 Android 和 iOS。
 
+![用珊瑚色、黄色和薄荷色边框区分三个工作区](./assets/overview-en.png)
+
 ## 安装与更新
 
 在「设置 → 插件」中启用插件，选择从源安装，粘贴以下标识符。
@@ -26,6 +28,8 @@ paseo plugin update paseo-hueframe
 2. 点击对应的行或 `Change color`。先在 `Apply to` 中选择范围。选 `Project` 可设置项目共用颜色，选 `Workspace` 则只修改当前选中的工作区。
 3. 点击色块、使用取色器、输入十六进制色值（如 `#3B82F6`），或点击 `Random` 随机选色。调整时可实时预览边框。
 4. 点击 `Save` 保存。点击 `Cancel` 或按 Esc 放弃未保存的更改。
+
+![HueFrame 颜色设置和四种边框样式](./assets/detail-en.png)
 
 ### 快捷键
 

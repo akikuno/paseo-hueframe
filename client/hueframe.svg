@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512" fill="none">
+  <title>HueFrame</title>
+  <rect x="0" y="0" width="512" height="512" rx="117" fill="#121a30"/>
+  <g stroke-width="38" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M82 249V125a43 43 0 0 1 43-43h163" stroke="#ff826c"/>
+    <path d="M146 317V190a43 43 0 0 1 43-43h165" stroke="#ffce5c"/>
+    <rect x="210" y="212" width="221" height="212" rx="43" stroke="#4fe4cf"/>
+  </g>
+</svg>
