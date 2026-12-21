@@ -1,5 +1,5 @@
 import type { PluginClientContext } from "@getpaseo/plugin/client";
-import { activate } from "./client/peacock.js";
+import { activate } from "./client/hueframe.js";
 import { makeSettings } from "./client/settings";
 
 export default function contribute(client: PluginClientContext) {

@@ -2,7 +2,7 @@
 
 **English** · [日本語](./README.ja.md) · [简体中文](./README.zh-CN.md) · [繁體中文（台灣）](./README.zh-TW.md) · [한국어](./README.ko.md) · [Tiếng Việt](./README.vi.md)
 
-v0.2.0 preview · Windows desktop / Web · Requires Paseo 0.21.6 or later
+v0.3.0 preview · Windows desktop / Web · Requires Paseo 0.21.6 or later
 
 Give each workspace or project a colored border or stripe so you can tell open windows apart. The theme and Windows title bar stay unchanged. Android and iOS are not supported.
 
@@ -14,10 +14,10 @@ In **Settings → Plugins**, enable plugins, choose the option to install from s
 github:akikuno/paseo-hueframe
 ```
 
-Already installed? Update to v0.1.3 or later to change colors from Settings. For a GitHub installation, run this on the computer hosting the Paseo daemon.
+Upgrading from v0.2.0 or earlier? Disable paseo-peacock, then install HueFrame using the identifier above. Saved colors are imported once in the same browser profile and origin. For subsequent updates, run
 
 ```powershell
-paseo plugin update paseo-peacock
+paseo plugin update paseo-hueframe
 ```
 
 ## Change a color in Settings
@@ -70,10 +70,10 @@ paseo plugin install .
 
 ### Check status, reload local changes, disable or remove
 
-- `paseo plugin ls paseo-peacock`
-- `paseo plugin reload paseo-peacock`
-- `paseo plugin disable paseo-peacock`
-- `paseo plugin remove paseo-peacock`
+- `paseo plugin ls paseo-hueframe`
+- `paseo plugin reload paseo-hueframe`
+- `paseo plugin disable paseo-hueframe`
+- `paseo plugin remove paseo-hueframe`
 
 ## Testing
 

@@ -5,8 +5,8 @@ import assert from 'node:assert/strict';
 // Optional argument: clientBundle produced by Paseo's compileDirectoryPlugin.
 const bundle=process.argv[2];
 const entry=readFileSync(new URL('../index.client.tsx',import.meta.url),'utf8');
-assert(entry.includes('from "./client/peacock.js"'), 'Expected a module inside client/');
-const src=bundle ? readFileSync(bundle,'utf8') : readFileSync(new URL('../client/peacock.js',import.meta.url),'utf8').replace('export function activate','function activate');
+assert(entry.includes('from "./client/hueframe.js"'), 'Expected a module inside client/');
+const src=bundle ? readFileSync(bundle,'utf8') : readFileSync(new URL('../client/hueframe.js',import.meta.url),'utf8').replace('export function activate','function activate');
 const data=Object.create(null);
 const storage=Object.assign(Object.create({
   getItem:k=>data[k]??null,
@@ -71,7 +71,21 @@ function createWindow(id){
     clean(){assert(!settings&&!tick&&!command&&!elements[0].isConnected);assert.deepEqual(events,{})}
   };
 }
+const oldKey='paseo-peacock:v1:["local","w","legacy"]';
+const newKey=oldKey.replace('paseo-peacock','paseo-hueframe');
+const saved=JSON.stringify({color:'#123456',mode:'border',width:3,opacity:100,inactive:50});
+storage.setItem(oldKey,saved);
+storage.setItem(oldKey+'2',saved);
+storage.setItem(newKey+'2','newer');
+const migrated=createWindow('legacy');
+assert.equal(migrated.frame.style.borderColor,'#123456');
+assert.equal(storage.getItem(newKey+'2'),'newer');
+assert.equal(storage.getItem(oldKey),saved);
+migrated.dispose();
+storage.removeItem(newKey);
 const a=createWindow('one'),b=createWindow('two');
+assert.equal(storage.getItem(newKey),null);
+console.log('PASS one-time color migration, newer settings and reset');
 a.open('one');
 const x=a.fields,y=b.fields;
 x.hex.value='#ff0000';x.hex.oninput();x.save.onclick();
@@ -109,7 +123,7 @@ a.dispose();b.dispose();a.clean();b.clean();
 console.log('PASS styles, validation, cancel, cross-window removal and cleanup');
 if (bundle) {
   const win=createWindow('two'),f=win.fields;
-  win.go('/settings/plugins/paseo-peacock');
+  win.go('/settings/plugins/paseo-hueframe');
   assert.equal(win.rows().length,3);
   assert.match(win.rows()[0].accessibilityLabel,/two/);
   assert.equal(win.rows('alpha').length,2);

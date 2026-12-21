@@ -2,7 +2,7 @@
 
 [English](./README.md) · **日本語** · [简体中文](./README.zh-CN.md) · [繁體中文（台灣）](./README.zh-TW.md) · [한국어](./README.ko.md) · [Tiếng Việt](./README.vi.md)
 
-v0.2.0 preview · Windows desktop / Web · Paseo 0.21.6以上
+v0.3.0 preview · Windows desktop / Web · Paseo 0.21.6以上
 
 ワークスペースやプロジェクトごとに枠線の色を変えて、複数のウィンドウを見分けられます。テーマやWindowsのタイトルバーは変わりません。AndroidとiOSは非対応です。
 
@@ -14,10 +14,10 @@ v0.2.0 preview · Windows desktop / Web · Paseo 0.21.6以上
 github:akikuno/paseo-hueframe
 ```
 
-設定画面から色を変更できるのはv0.1.3以降です。GitHubから導入した旧版を更新するには、Paseoのデーモンが動作するPCで次のコマンドを実行します。
+v0.2.0以前から移行する場合は、paseo-peacock を無効にし、上記の識別子で HueFrame をインストールしてください。同じブラウザプロファイルとオリジンでは、保存済みの色を初回に引き継ぎます。以降の更新には次のコマンドを使います。
 
 ```powershell
-paseo plugin update paseo-peacock
+paseo plugin update paseo-hueframe
 ```
 
 ## 設定画面から色を変える
@@ -70,10 +70,10 @@ paseo plugin install .
 
 ### 状態確認、ローカルの変更の再読み込み、無効化、削除
 
-- `paseo plugin ls paseo-peacock`
-- `paseo plugin reload paseo-peacock`
-- `paseo plugin disable paseo-peacock`
-- `paseo plugin remove paseo-peacock`
+- `paseo plugin ls paseo-hueframe`
+- `paseo plugin reload paseo-hueframe`
+- `paseo plugin disable paseo-hueframe`
+- `paseo plugin remove paseo-hueframe`
 
 ## 検証
 

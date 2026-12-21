@@ -2,7 +2,7 @@
 
 [English](./README.md) · [日本語](./README.ja.md) · [简体中文](./README.zh-CN.md) · [繁體中文（台灣）](./README.zh-TW.md) · **한국어** · [Tiếng Việt](./README.vi.md)
 
-v0.2.0 preview · Windows desktop / Web · Paseo 0.21.6 이상 필요
+v0.3.0 preview · Windows desktop / Web · Paseo 0.21.6 이상 필요
 
 작업 공간이나 프로젝트마다 테두리 또는 가로선 색상을 지정해 여러 창을 구분할 수 있습니다. 테마와 Windows 제목 표시줄은 그대로 유지됩니다. Android와 iOS는 지원하지 않습니다.
 
@@ -14,10 +14,10 @@ v0.2.0 preview · Windows desktop / Web · Paseo 0.21.6 이상 필요
 github:akikuno/paseo-hueframe
 ```
 
-v0.1.3부터 설정에서 색상을 변경할 수 있습니다. GitHub에서 설치한 버전을 업데이트하려면 Paseo 데몬이 실행 중인 컴퓨터에서 다음 명령을 실행하세요.
+v0.2.0 이하에서 이전하려면 paseo-peacock을 비활성화하고 위 식별자로 HueFrame을 설치하세요. 동일한 브라우저 프로필과 출처에서 저장된 색상을 한 번 가져옵니다. 이후 업데이트는 다음 명령을 사용하세요.
 
 ```powershell
-paseo plugin update paseo-peacock
+paseo plugin update paseo-hueframe
 ```
 
 ## 설정에서 색상 변경하기
@@ -70,10 +70,10 @@ paseo plugin install .
 
 ### 상태 확인, 로컬 변경 사항 다시 로드, 비활성화 또는 제거
 
-- `paseo plugin ls paseo-peacock`
-- `paseo plugin reload paseo-peacock`
-- `paseo plugin disable paseo-peacock`
-- `paseo plugin remove paseo-peacock`
+- `paseo plugin ls paseo-hueframe`
+- `paseo plugin reload paseo-hueframe`
+- `paseo plugin disable paseo-hueframe`
+- `paseo plugin remove paseo-hueframe`
 
 ## 테스트
 

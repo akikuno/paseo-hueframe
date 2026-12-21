@@ -2,10 +2,10 @@
 from pathlib import Path
 from playwright.sync_api import sync_playwright
 
-source = (Path(__file__).resolve().parents[1] / 'client' / 'peacock.js').read_text()
+source = (Path(__file__).resolve().parents[1] / 'client' / 'hueframe.js').read_text()
 html = """<!doctype html><body><button onclick="window.clicked=true">Test</button>
 <script type="module">
-import { activate } from '/peacock.js';
+import { activate } from '/hueframe.js';
 window.start=()=>window.stopPlugin=activate({
   addCommandCenterItem(item){ window.command=item; return ()=>delete window.command; },
   paseo:{workspaces:{ref:({id})=>({refresh:async()=>{
@@ -15,15 +15,15 @@ window.start=()=>window.stopPlugin=activate({
 });
 window.start();
 </script>"""
-frame='[data-paseo-peacock=frame]'
-settings='[data-paseo-peacock=settings]'
+frame='[data-paseo-hueframe=frame]'
+settings='[data-paseo-hueframe=settings]'
 def open_dialog(page, wid, host='local'):
     page.evaluate("""([id,hostId])=>command.onSelect({workspace:{id,hostId,name:id,
        projectId:'P',projectDisplayName:'Project P'}})""",[wid,host])
     page.locator('#hex').wait_for(timeout=2000)
 
 def check(page,color):
-    page.wait_for_function("c=>document.querySelector('[data-paseo-peacock=frame]')?.style.borderColor===c",arg=color,timeout=2500)
+    page.wait_for_function("c=>document.querySelector('[data-paseo-hueframe=frame]')?.style.borderColor===c",arg=color,timeout=2500)
 
 def none(page):
     page.locator(frame).wait_for(state='detached',timeout=2000)
@@ -36,7 +36,7 @@ with sync_playwright() as p:
     browser=p.chromium.launch()
     context=browser.new_context()
     context.route('**/*',lambda route:route.fulfill(body=source,content_type='text/javascript')
-                  if route.request.url.endswith('peacock.js') else route.fulfill(body=html,content_type='text/html'))
+                  if route.request.url.endswith('hueframe.js') else route.fulfill(body=html,content_type='text/html'))
     a,b=context.new_page(),context.new_page()
     for page,wid in [(a,'one'),(b,'two')]:
         page.goto('https://fixture.test/h/local/workspace/'+wid)

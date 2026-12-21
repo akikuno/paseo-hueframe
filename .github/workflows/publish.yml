@@ -26,12 +26,12 @@ jobs:
           set -eu
           mkdir -p dist/client
           cp index.client.tsx paseo-plugin.json README*.md dist/
-          cp client/peacock.js client/settings.tsx dist/client/
+          cp client/hueframe.js client/settings.tsx dist/client/
           node <<'NODE'
           const fs = require('node:fs');
           const manifest = require('./dist/paseo-plugin.json');
           const match = /^v(\d+\.\d+\.\d+) — (.+)$/.exec(manifest.description);
-          if (!match || manifest.id !== 'paseo-peacock') throw Error('Invalid plugin metadata');
+          if (!match || manifest.id !== 'paseo-hueframe') throw Error('Invalid plugin metadata');
           const [, version, description] = match;
           if (process.env.GITHUB_EVENT_NAME === 'release' &&
               process.env.RELEASE_TAG !== 'v' + version) throw Error('Release tag must match plugin description');
@@ -42,12 +42,12 @@ jobs:
           }, null, 2) + '\n');
           NODE
           (cd dist && npm pack --ignore-scripts --pack-destination ..)
-          tar -tzf paseo-peacock-*.tgz
-          tar -tzf paseo-peacock-*.tgz package/client/settings.tsx
+          tar -tzf paseo-hueframe-*.tgz
+          tar -tzf paseo-hueframe-*.tgz package/client/settings.tsx
       - uses: actions/upload-artifact@v4
         with:
           name: npm-package
-          path: paseo-peacock-*.tgz
+          path: paseo-hueframe-*.tgz
           if-no-files-found: error
 
   publish:
@@ -65,4 +65,11 @@ jobs:
       - uses: actions/download-artifact@v5
         with:
           name: npm-package
-      - run: npm publish paseo-peacock-*.tgz --access public --provenance --ignore-scripts
+      - name: Verify the first manually published package
+        if: github.event.release.tag_name == 'v0.3.0'
+        run: |
+          expected=$(npm view paseo-hueframe@0.3.0 dist.integrity)
+          actual="sha512-$(openssl dgst -sha512 -binary paseo-hueframe-0.3.0.tgz | openssl base64 -A)"
+          test "$expected" = "$actual"
+      - if: github.event.release.tag_name != 'v0.3.0'
+        run: npm publish paseo-hueframe-*.tgz --access public --provenance --ignore-scripts

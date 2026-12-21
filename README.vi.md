@@ -2,7 +2,7 @@
 
 [English](./README.md) · [日本語](./README.ja.md) · [简体中文](./README.zh-CN.md) · [繁體中文（台灣）](./README.zh-TW.md) · [한국어](./README.ko.md) · **Tiếng Việt**
 
-v0.2.0 preview · Windows desktop / Web · Yêu cầu Paseo 0.21.6 trở lên
+v0.3.0 preview · Windows desktop / Web · Yêu cầu Paseo 0.21.6 trở lên
 
 Đặt màu viền hoặc dải màu riêng cho từng không gian làm việc hoặc dự án để phân biệt các cửa sổ đang mở. Giao diện và thanh tiêu đề của Windows vẫn giữ nguyên. Không hỗ trợ Android và iOS.
 
@@ -14,10 +14,10 @@ Trong **Settings → Plugins**, bật tính năng plugin, chọn cài đặt t�
 github:akikuno/paseo-hueframe
 ```
 
-Từ v0.1.3, bạn có thể đổi màu trong phần cài đặt. Nếu đã cài qua GitHub, hãy chạy lệnh sau trên máy đang chạy dịch vụ nền của Paseo để cập nhật.
+Nếu đang dùng v0.2.0 trở xuống, hãy tắt paseo-peacock rồi cài HueFrame bằng mã trên. Màu đã lưu sẽ được nhập một lần trong cùng hồ sơ trình duyệt và nguồn gốc. Để cập nhật về sau, hãy chạy
 
 ```powershell
-paseo plugin update paseo-peacock
+paseo plugin update paseo-hueframe
 ```
 
 ## Đổi màu trong phần cài đặt
@@ -70,10 +70,10 @@ paseo plugin install .
 
 ### Kiểm tra trạng thái, tải lại thay đổi cục bộ, tắt hoặc gỡ plugin
 
-- `paseo plugin ls paseo-peacock`
-- `paseo plugin reload paseo-peacock`
-- `paseo plugin disable paseo-peacock`
-- `paseo plugin remove paseo-peacock`
+- `paseo plugin ls paseo-hueframe`
+- `paseo plugin reload paseo-hueframe`
+- `paseo plugin disable paseo-hueframe`
+- `paseo plugin remove paseo-hueframe`
 
 ## Kiểm thử
 

@@ -1,5 +1,5 @@
 // Desktop/web only. No Electron privileges or changes to Paseo's own elements.
-const prefix = "paseo-peacock:v1:";
+const prefix = "paseo-hueframe:v1:";
 const modes = {border:"Border", top:"Top bar", bottom:"Bottom bar", both:"Top + bottom"};
 const defaults = {color:"#3b82f6", mode:"border", width:3, opacity:100, inactive:50};
 const palette = ["#3b82f6","#8b5cf6","#22c55e","#f97316","#ef4444","#14b8a6","#eab308","#ec4899"];
@@ -32,10 +32,24 @@ function read(k) {
 }
 
 export function activate(client, makeSettings) {
+  // Keep the old data for rollback. A reset must not reimport an old color.
+  const legacy = "paseo-peacock:v1:";
+  const imported = "paseo-hueframe:imported-v1";
+  try {
+    if (!localStorage.getItem(imported)) {
+      for (const oldKey of Object.keys(localStorage)) {
+        if (!oldKey.startsWith(legacy) || !read(oldKey)) continue;
+        const newKey = prefix + oldKey.slice(legacy.length);
+        if (localStorage.getItem(newKey) === null)
+          localStorage.setItem(newKey, localStorage.getItem(oldKey));
+      }
+      localStorage.setItem(imported, "1");
+    }
+  } catch { /* Storage unavailable or full. Retry on next activation. */ }
   const listeners=new Set();
   let lastWorkspace=route();
   const frame = document.createElement("div");
-  frame.dataset.paseoPeacock = "frame";
+  frame.dataset.paseoHueframe = "frame";
   frame.setAttribute("aria-hidden","true");
   frame.style.cssText = "position:fixed;inset:0;pointer-events:none;box-sizing:border-box;z-index:2147483646;border:0 solid;display:none";
   let selected="", project=null, generation=0, editor=null, preview=null, active=true;
@@ -96,7 +110,7 @@ export function activate(client, makeSettings) {
       project=workspace.projectId;
     }
     editor=document.createElement("div");
-    editor.dataset.paseoPeacock="settings";
+    editor.dataset.paseoHueframe="settings";
     const root=editor.attachShadow({mode:"open"});
     document.body.append(editor);
     const dialog=document.createElement("dialog");
@@ -184,7 +198,7 @@ export function activate(client, makeSettings) {
   }
 
   const unregister=client.addCommandCenterItem({
-    id:"peacock-color",title:"HueFrame: Change Workspace or Project Color",icon:"Palette",
+    id:"hueframe-color",title:"HueFrame: Change Workspace or Project Color",icon:"Palette",
     context:"workspace",onSelect:({workspace})=>open(workspace)
   });
   const unregisterSettings=makeSettings && client.addSettingsScreen({

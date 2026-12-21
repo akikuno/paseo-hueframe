@@ -2,7 +2,7 @@
 
 [English](./README.md) · [日本語](./README.ja.md) · [简体中文](./README.zh-CN.md) · **繁體中文（台灣）** · [한국어](./README.ko.md) · [Tiếng Việt](./README.vi.md)
 
-v0.2.0 preview · Windows desktop / Web · 需要 Paseo 0.21.6 或更新版本
+v0.3.0 preview · Windows desktop / Web · 需要 Paseo 0.21.6 或更新版本
 
 為各個工作區或專案設定不同顏色的外框或橫線，方便辨識同時開啟的視窗。佈景主題和 Windows 標題列維持不變。不支援 Android 和 iOS。
 
@@ -14,10 +14,10 @@ v0.2.0 preview · Windows desktop / Web · 需要 Paseo 0.21.6 或更新版本
 github:akikuno/paseo-hueframe
 ```
 
-從 v0.1.3 起，可直接在設定中變更顏色。若先前透過 GitHub 安裝，請在執行 Paseo 背景服務的電腦上執行下列指令更新。
+從 v0.2.0 或更早版本移轉時，請先停用 paseo-peacock，再使用上述識別碼安裝 HueFrame。在相同的瀏覽器設定檔及來源下，已儲存的顏色會匯入一次。後續更新請執行以下指令。
 
 ```powershell
-paseo plugin update paseo-peacock
+paseo plugin update paseo-hueframe
 ```
 
 ## 從設定變更顏色
@@ -70,10 +70,10 @@ paseo plugin install .
 
 ### 查看狀態、重新載入本機變更、停用或移除
 
-- `paseo plugin ls paseo-peacock`
-- `paseo plugin reload paseo-peacock`
-- `paseo plugin disable paseo-peacock`
-- `paseo plugin remove paseo-peacock`
+- `paseo plugin ls paseo-hueframe`
+- `paseo plugin reload paseo-hueframe`
+- `paseo plugin disable paseo-hueframe`
+- `paseo plugin remove paseo-hueframe`
 
 ## 測試
 
