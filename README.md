@@ -2,7 +2,7 @@
 
 **English** · [日本語](./README.ja.md) · [简体中文](./README.zh-CN.md) · [繁體中文（台灣）](./README.zh-TW.md) · [한국어](./README.ko.md) · [Tiếng Việt](./README.vi.md)
 
-v0.3.2 · Desktop / Web · Requires Paseo 0.21.6 or later
+v0.4.0 · Desktop / Web · Requires Paseo 0.21.6 or later
 
 Give each workspace or project a colored border or stripe so you can tell open windows apart. The theme and system title bar stay unchanged. Android and iOS are not supported.
 
@@ -54,7 +54,11 @@ For example, set a project to blue and one workspace to orange. To restore blue,
 
 ## Storage and limitations
 
-Colors are saved in localStorage by host and workspace or project ID. Windows in the same browser profile and origin share them. They do not sync across PCs or browsers. Project colors require access to the host. Changes to Paseo’s routes or DOM may affect the border.
+Colors are saved on the Paseo host by workspace or project ID. Devices connected to the same host share them, and open windows update without a reload. Everyone who uses the host sees the same colors. Colors do not sync between different hosts. Removing the plugin deletes the colors saved on the host.
+
+Each browser also keeps a copy in localStorage, so borders still appear while the host is offline. Saving and Reset require a connection to the host. When a device first connects after upgrading from v0.3.2 or earlier, its existing colors are added to the host. If both have a color for the same workspace or project, the host’s color is used.
+
+Changes to Paseo’s routes or DOM may affect the border.
 
 ## CLI and local installation
 

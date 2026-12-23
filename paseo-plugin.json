@@ -8,6 +8,6 @@
       "media": ["assets/overview-ja.png", "assets/detail-ja.png"]
     }
   },
-  "description": "v0.3.2 — Identify each workspace or project by a colored window border or stripe on desktop and web.",
+  "description": "v0.4.0 — Identify each workspace or project by a colored window border or stripe on desktop and web.",
   "requirements": { "paseo": ">=0.21.6" }
 }

@@ -1,4 +1,6 @@
 // Desktop/web only. No Electron privileges or changes to Paseo's own elements.
+import { connectColors } from "./sync.js";
+
 const prefix = "paseo-hueframe:v1:";
 const modes = {border:"Border", top:"Top bar", bottom:"Bottom bar", both:"Top + bottom"};
 const defaults = {color:"#3b82f6", mode:"border", width:3, opacity:100, inactive:50};
@@ -31,7 +33,13 @@ function read(k) {
   return null;
 }
 
-export function activate(client, makeSettings) {
+/** Local copies of one host's workspace and project colors. */
+function keysOf(host) {
+  const start=prefix+JSON.stringify([host]).slice(0,-1)+",";
+  return Object.keys(localStorage).filter(k=>k.startsWith(start));
+}
+
+export function activate(client, makeSettings, contracts) {
   // Keep the old data for rollback. A reset must not reimport an old color.
   const legacy = "paseo-peacock:v1:";
   const imported = "paseo-hueframe:imported-v1";
@@ -180,15 +188,23 @@ export function activate(client, makeSettings) {
     $("hex").oninput=()=>{if(validColor($("hex").value)) $("color").value=$("hex").value;update();};
     $("random").onclick=()=>change("#"+Math.floor(Math.random()*16777216).toString(16).padStart(6,"0"));
     for(const id of ["mode","width","opacity","inactive"]) $(id).oninput=update;
-    function commit(reset) {
+    const own=editor;
+    async function commit(reset) {
       if (!fromSettings && wk!==key(route()?.host,"w",route()?.id)) {sync();return;}
+      const buttons=["save","reset"].map($);
+      for (const b of buttons) b.disabled=true;
       try {
-        if(reset) localStorage.removeItem(target());
-        else localStorage.setItem(target(),JSON.stringify(preview));
-      } catch {root.querySelector("small").textContent="Cannot save. Check local storage permissions.";return;}
+        await remote.save(workspace.hostId,target(),reset ? null : {...preview});
+      } catch (error) {
+        if (editor!==own) return;
+        root.querySelector("small").textContent="Cannot save. "+(error?.message || "Check the connection to the host.");
+        for (const b of buttons) b.disabled=false;
+        return;
+      }
+      // Leaving the workspace while saving has already closed this editor.
+      if (editor!==own) return;
       close();
-      if (wk!==selected) sync(true);
-      for(const fn of listeners) fn();
+      sync(true);
     }
     $("save").onclick=()=>commit(false);
     $("reset").onclick=()=>commit(true);
@@ -215,12 +231,14 @@ export function activate(client, makeSettings) {
       subscribe:fn=>{listeners.add(fn); return ()=>{listeners.delete(fn);};}
     })
   });
-  function storage(e) {
-    if (!e.key || e.key.startsWith(prefix)) {
-      if(!editor) sync(true);
-      for(const fn of listeners) fn();
-    }
+  function changed() {
+    if(!editor) sync(true);
+    for(const fn of listeners) fn();
   }
+  function storage(e) {
+    if (!e.key || e.key.startsWith(prefix)) changed();
+  }
+  const remote=connectColors(client,contracts,{prefix,key,read,keys:keysOf},changed);
   const navigate=()=>checkLocation();
   const events={focus:paint,blur:paint,popstate:navigate,hashchange:navigate,storage};
   for (const [event,fn] of Object.entries(events)) window.addEventListener(event,fn);
@@ -251,6 +269,6 @@ export function activate(client, makeSettings) {
     navigation?.removeEventListener("currententrychange",navigate);
     document.removeEventListener("visibilitychange",visibility);
     for (const [event,fn] of Object.entries(events)) window.removeEventListener(event,fn);
-    listeners.clear(); unregisterSettings?.(); close(); frame.remove(); unregister();
+    remote.dispose(); listeners.clear(); unregisterSettings?.(); close(); frame.remove(); unregister();
   };
 }

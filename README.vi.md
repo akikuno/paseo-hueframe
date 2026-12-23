@@ -2,7 +2,7 @@
 
 [English](./README.md) · [日本語](./README.ja.md) · [简体中文](./README.zh-CN.md) · [繁體中文（台灣）](./README.zh-TW.md) · [한국어](./README.ko.md) · **Tiếng Việt**
 
-v0.3.2 · Desktop / Web · Yêu cầu Paseo 0.21.6 trở lên
+v0.4.0 · Desktop / Web · Yêu cầu Paseo 0.21.6 trở lên
 
 Đặt màu viền hoặc dải màu riêng cho từng không gian làm việc hoặc dự án để phân biệt các cửa sổ đang mở. Giao diện và thanh tiêu đề của hệ điều hành vẫn giữ nguyên. Không hỗ trợ Android và iOS.
 
@@ -54,7 +54,11 @@ Ví dụ, bạn đặt màu xanh dương cho dự án và màu cam cho một kh�
 
 ## Lưu trữ và giới hạn
 
-Màu được lưu trong localStorage theo ID máy chủ và ID không gian làm việc hoặc dự án. Các cửa sổ cùng nguồn và cùng hồ sơ trình duyệt dùng chung cài đặt. Dữ liệu không đồng bộ giữa các máy tính hay trình duyệt. Cần kết nối với máy chủ để lấy màu dự án. Thay đổi cấu trúc URL hoặc DOM của Paseo có thể ảnh hưởng đến cách hiển thị.
+Màu được lưu trên máy chủ Paseo theo ID không gian làm việc hoặc dự án. Các thiết bị kết nối cùng máy chủ dùng chung màu, và cửa sổ đang mở được cập nhật mà không cần tải lại. Mọi người dùng cùng máy chủ sẽ thấy cùng màu. Màu không đồng bộ giữa các máy chủ khác nhau. Gỡ plugin sẽ xóa màu đã lưu trên máy chủ.
+
+Mỗi trình duyệt cũng giữ một bản sao trong localStorage, nên viền vẫn hiển thị khi máy chủ ngoại tuyến. Cần kết nối với máy chủ để lưu hoặc Reset. Sau khi nâng cấp từ v0.3.2 trở xuống, thiết bị sẽ thêm các màu hiện có vào máy chủ trong lần kết nối đầu tiên. Nếu máy chủ đã có màu cho cùng không gian làm việc hoặc dự án, màu trên máy chủ được dùng.
+
+Thay đổi cấu trúc URL hoặc DOM của Paseo có thể ảnh hưởng đến cách hiển thị.
 
 ## Cài đặt bằng dòng lệnh hoặc từ thư mục cục bộ
 
