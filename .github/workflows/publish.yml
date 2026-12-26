@@ -47,7 +47,7 @@ jobs:
           tar -tzf paseo-hueframe-*.tgz
           tar -tzf paseo-hueframe-*.tgz package/client/settings.tsx package/client/hueframe.svg \
             package/client/sync.js package/index.server.ts package/shared/colors.ts \
-            package/assets/icon.png package/assets/overview-{en,ja}.png package/assets/detail-{en,ja}.png
+            package/assets/icon.png package/assets/overview-en.png package/assets/detail-en.png
       - uses: actions/upload-artifact@v4
         with:
           name: npm-package

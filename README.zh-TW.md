@@ -2,7 +2,7 @@
 
 [English](./README.md) · [日本語](./README.ja.md) · [简体中文](./README.zh-CN.md) · **繁體中文（台灣）** · [한국어](./README.ko.md) · [Tiếng Việt](./README.vi.md)
 
-v0.4.0 · Desktop / Web · 需要 Paseo 0.21.6 或更新版本
+v0.4.1 · Desktop / Web · 需要 Paseo 0.21.6 或更新版本
 
 為各個工作區或專案設定不同顏色的外框或橫線，方便辨識同時開啟的視窗。佈景主題和系統標題列維持不變。不支援 Android 和 iOS。
 

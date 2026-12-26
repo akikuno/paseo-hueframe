@@ -2,11 +2,11 @@
 
 [English](./README.md) · **日本語** · [简体中文](./README.zh-CN.md) · [繁體中文（台灣）](./README.zh-TW.md) · [한국어](./README.ko.md) · [Tiếng Việt](./README.vi.md)
 
-v0.4.0 · Desktop / Web · Paseo 0.21.6以上
+v0.4.1 · Desktop / Web · Paseo 0.21.6以上
 
 ワークスペースやプロジェクトごとに枠線の色を変えて、複数のウィンドウを見分けられます。テーマやOSのタイトルバーは変わりません。AndroidとiOSは非対応です。
 
-![サンゴ色、黄色、ミント色の枠で区別した3つのワークスペース](./assets/overview-ja.png)
+![サンゴ色、黄色、ミント色の枠で区別した3つのワークスペース](./assets/overview-en.png)
 
 ## インストールと更新
 
@@ -29,7 +29,7 @@ paseo plugin update paseo-hueframe
 3. 色見本やカラーピッカーで色を選ぶと、枠線をプレビューできます。`#3B82F6`のようなカラーコードの入力や、`Random`によるランダム指定もできます。
 4. `Save`で保存します。`Cancel`またはEscキーで未保存の変更を破棄します。
 
-![HueFrameの色設定と4種類の枠線スタイル](./assets/detail-ja.png)
+![HueFrameの色設定と4種類の枠線スタイル](./assets/detail-en.png)
 
 ### ショートカット
 

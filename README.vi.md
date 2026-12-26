@@ -2,7 +2,7 @@
 
 [English](./README.md) · [日本語](./README.ja.md) · [简体中文](./README.zh-CN.md) · [繁體中文（台灣）](./README.zh-TW.md) · [한국어](./README.ko.md) · **Tiếng Việt**
 
-v0.4.0 · Desktop / Web · Yêu cầu Paseo 0.21.6 trở lên
+v0.4.1 · Desktop / Web · Yêu cầu Paseo 0.21.6 trở lên
 
 Đặt màu viền hoặc dải màu riêng cho từng không gian làm việc hoặc dự án để phân biệt các cửa sổ đang mở. Giao diện và thanh tiêu đề của hệ điều hành vẫn giữ nguyên. Không hỗ trợ Android và iOS.
 
