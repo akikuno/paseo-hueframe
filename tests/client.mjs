@@ -1,5 +1,6 @@
 import {readFileSync} from 'node:fs';
 import vm from 'node:vm';
+import {stripTypeScriptTypes} from 'node:module';
 import assert from 'node:assert/strict';
 import {createHost,contracts} from './host.js';
 
@@ -7,6 +8,16 @@ import {createHost,contracts} from './host.js';
 const bundle=process.argv[2];
 const entry=readFileSync(new URL('../index.client.tsx',import.meta.url),'utf8');
 assert(entry.includes('from "./client/hueframe.js"'), 'Expected a module inside client/');
+// Phone apps have no document. Paseo still requires a cleanup function there.
+{
+  const code=stripTypeScriptTypes(entry).replace(/^import .*$/gm,'').replace('export default function','function');
+  for(const globals of [{},{window:{}}]) {
+    const cleanup=vm.runInContext(code+';contribute',vm.createContext(globals))({});
+    assert.equal(typeof cleanup,'function','Expected a cleanup function without a document');
+    cleanup();
+  }
+  console.log('PASS phone apps load without a border');
+}
 const module=name=>readFileSync(new URL('../client/'+name,import.meta.url),'utf8').replace(/^import .*$/gm,'').replace(/^export function/gm,'function');
 const src=bundle ? readFileSync(bundle,'utf8') : module('sync.js')+module('hueframe.js');
 function createStorage(){
